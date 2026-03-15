@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>More Training — พัฒนาบุคลากรครบวงจร</title>
+<meta name="description" content="More Training บริษัทด้านการพัฒนาบุคลากร In-house Training สัมมนา อบรมภายใน ภาวะผู้นำ Mindset การสื่อสาร">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700;900&family=Bebas+Neue&family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   TOKENS & RESET
+═══════════════════════════════════════════ */
+:root{
+  --blue:#003087; --blue-mid:#0050c8; --blue-light:#e8eef8;
+  --red:#CC0000;  --dark-red:#a30000;
+  --black:#111;   --gray-dark:#555;   --gray:#888;
+  --border:#e2e6ed; --bg:#fff; --bg2:#f5f7fa;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--black);font-family:'Noto Sans Thai','Montserrat',sans-serif;overflow-x:hidden;font-size:15px;line-height:1.6;}
+a{text-decoration:none;color:inherit;}
+ul{list-style:none;}
+img{display:block;object-fit:cover;width:100%;height:100%;}
+
+/* ═══════════════════════════════════════════
+   PAGE TRANSITIONS
+═══════════════════════════════════════════ */
+.page{display:none;animation:fadeUp .35s ease both;}
+.page.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+@keyframes popIn{from{opacity:0;transform:scale(.94);}to{opacity:1;transform:scale(1);}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.5;transform:scale(1.4);}}
+@keyframes scrollX{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+/* ═══════════════════════════════════════════
+   TOPBAR
+═══════════════════════════════════════════ */
+.topbar{background:var(--blue);padding:8px 48px;display:flex;justify-content:flex-end;gap:20px;font-size:12px;color:rgba(255,255,255,.75);}
+.topbar a{color:rgba(255,255,255,.75);transition:color .15s;}
+.topbar a:hover{color:#fff;}
+
+/* ═══════════════════════════════════════════
+   NAVBAR
+═══════════════════════════════════════════ */
+nav{position:sticky;top:0;z-index:900;background:#fff;border-bottom:2px solid var(--border);padding:0 48px;height:70px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 12px rgba(0,48,135,.07);}
+.logo{display:flex;align-items:flex-end;gap:2px;cursor:pointer;}
+.logo-main{font-family:'Bebas Neue',sans-serif;font-size:30px;color:var(--blue);}
+.logo-plus{color:var(--red);font-size:34px;font-family:'Bebas Neue',sans-serif;}
+.logo-sub{font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--red);margin-left:2px;align-self:flex-end;}
+.nav-links{display:flex;align-items:center;gap:4px;}
+.nav-links a{color:var(--gray-dark);font-size:13px;font-weight:600;padding:8px 14px;border-radius:6px;transition:all .15s;cursor:pointer;white-space:nowrap;}
+.nav-links a:hover,.nav-links a.active{color:var(--blue);background:var(--blue-light);}
+.nav-search{display:flex;align-items:center;border:1.5px solid var(--border);border-radius:8px;padding:7px 14px;gap:8px;background:var(--bg2);transition:border-color .2s;}
+.nav-search:focus-within{border-color:var(--blue-mid);}
+.nav-search input{border:none;outline:none;background:none;font-family:'Noto Sans Thai',sans-serif;font-size:13px;width:160px;color:var(--black);}
+.nav-search input::placeholder{color:var(--gray);}
+.nav-search svg{width:15px;height:15px;color:var(--gray);flex-shrink:0;}
+
+/* ═══════════════════════════════════════════
+   BUTTONS
+═══════════════════════════════════════════ */
+.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:8px;font-family:'Noto Sans Thai',sans-serif;font-weight:700;cursor:pointer;transition:all .18s;border:none;}
+.btn-primary{background:var(--red);color:#fff;padding:10px 22px;font-size:13px;}
+.btn-primary:hover{background:var(--dark-red);transform:translateY(-1px);box-shadow:0 4px 14px rgba(204,0,0,.25);}
+.btn-outline{background:none;color:var(--blue);border:2px solid var(--blue);padding:10px 22px;font-size:13px;}
+.btn-outline:hover{background:var(--blue);color:#fff;}
+.btn-white{background:#fff;color:var(--blue);padding:12px 28px;font-size:14px;border-radius:8px;font-weight:700;cursor:pointer;border:none;transition:all .2s;font-family:'Noto Sans Thai',sans-serif;}
+.btn-white:hover{background:var(--blue-light);}
+
+/* ═══════════════════════════════════════════
+   LAYOUT HELPERS
+═══════════════════════════════════════════ */
+.section{padding:80px 48px;}
+.section.bg2{background:var(--bg2);}
+.inner{max-width:1140px;margin:0 auto;}
+.sec-header{text-align:center;margin-bottom:52px;}
+.sec-label{display:inline-block;background:var(--blue-light);color:var(--blue);font-size:11px;font-weight:700;letter-spacing:2px;padding:5px 14px;border-radius:100px;text-transform:uppercase;margin-bottom:14px;}
+.sec-title{font-family:'Bebas Neue',sans-serif;font-size:42px;letter-spacing:1.5px;color:var(--blue);}
+.sec-title em{color:var(--red);font-style:normal;}
+.sec-sub{font-size:14px;color:var(--gray-dark);margin-top:10px;}
+.more-center{text-align:center;margin-top:28px;}
+
+/* PAGE HERO (inner pages) */
+.page-hero{background:linear-gradient(135deg,var(--blue) 0%,#001f5c 100%);color:#fff;padding:60px 48px;text-align:center;}
+.page-hero h1{font-family:'Bebas Neue',sans-serif;font-size:52px;letter-spacing:2px;margin-bottom:10px;}
+.page-hero h1 em{color:var(--red);font-style:normal;}
+.page-hero p{font-size:15px;color:rgba(255,255,255,.78);max-width:540px;margin:0 auto;}
+.breadcrumb{font-size:12px;color:rgba(255,255,255,.5);margin-bottom:16px;}
+.breadcrumb span{color:rgba(255,255,255,.65);cursor:pointer;}
+.breadcrumb span:hover{color:#fff;}
+
+/* ═══════════════════════════════════════════
+   HOME — HERO
+═══════════════════════════════════════════ */
+.hero{background:linear-gradient(135deg,var(--blue) 0%,#001f5c 100%);color:#fff;padding:80px 48px 90px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;right:-100px;top:-100px;width:600px;height:600px;background:radial-gradient(circle,rgba(255,255,255,.06) 0%,transparent 70%);border-radius:50%;}
+.hero-inner{max-width:1140px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative;z-index:1;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:100px;padding:6px 16px;font-size:12px;font-weight:600;letter-spacing:1px;margin-bottom:20px;}
+.hero-badge-dot{width:8px;height:8px;background:var(--red);border-radius:50%;animation:pulse 2s infinite;}
+.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(44px,5.5vw,68px);line-height:1.05;letter-spacing:1px;margin-bottom:18px;}
+.hero h1 em{color:var(--red);font-style:normal;}
+.hero-desc{font-size:15px;color:rgba(255,255,255,.78);line-height:1.8;margin-bottom:32px;}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;}
+.hero-3pillars{display:grid;gap:14px;}
+.pillar-card{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:20px 22px;display:flex;align-items:flex-start;gap:16px;transition:background .2s,transform .2s;cursor:default;}
+.pillar-card:hover{background:rgba(255,255,255,.17);transform:translateX(4px);}
+.pillar-icon{width:44px;height:44px;border-radius:10px;background:var(--red);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.pillar-card h3{font-size:15px;font-weight:700;margin-bottom:4px;}
+.pillar-card p{font-size:12px;color:rgba(255,255,255,.68);line-height:1.6;}
+
+/* ═══════════════════════════════════════════
+   STATS BAR
+═══════════════════════════════════════════ */
+.stats{background:var(--blue);}
+.stats-inner{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);border-left:1px solid rgba(255,255,255,.12);}
+.stat{padding:36px 24px;text-align:center;border-right:1px solid rgba(255,255,255,.12);color:#fff;}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:44px;letter-spacing:1px;line-height:1;}
+.stat-num em{color:var(--red);font-style:normal;}
+.stat-lbl{font-size:12px;color:rgba(255,255,255,.65);margin-top:6px;letter-spacing:.5px;}
+
+/* ═══════════════════════════════════════════
+   WHY US
+═══════════════════════════════════════════ */
+.whyus-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
+.why-card{background:#fff;border:1.5px solid var(--border);border-radius:14px;padding:32px 24px;text-align:center;transition:all .2s;}
+.why-card:hover{border-color:var(--blue-mid);transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,48,135,.1);}
+.why-icon{width:60px;height:60px;border-radius:16px;background:var(--blue-light);display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 18px;}
+.why-card h3{font-size:15px;font-weight:700;color:var(--blue);margin-bottom:8px;}
+.why-card p{font-size:13px;color:var(--gray-dark);line-height:1.7;}
+
+/* ═══════════════════════════════════════════
+   COURSE CARDS (shared)
+═══════════════════════════════════════════ */
+.courses-tabs{display:flex;justify-content:center;gap:8px;margin-bottom:40px;flex-wrap:wrap;}
+.ctab{padding:10px 28px;border-radius:100px;border:2px solid var(--border);background:#fff;color:var(--gray-dark);font-family:'Noto Sans Thai',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;}
+.ctab.active,.ctab:hover{background:var(--blue);color:#fff;border-color:var(--blue);}
+.ctab.red.active,.ctab.red:hover{background:var(--red);border-color:var(--red);}
+.tab-panel{display:none;}
+.tab-panel.active{display:block;animation:fadeUp .3s ease;}
+.courses-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.course-card{background:#fff;border:1.5px solid var(--border);border-radius:14px;overflow:hidden;cursor:pointer;transition:all .2s;display:flex;flex-direction:column;}
+.course-card:hover{border-color:var(--blue-mid);box-shadow:0 8px 28px rgba(0,48,135,.1);transform:translateY(-3px);}
+.course-cover{height:165px;position:relative;overflow:hidden;background:var(--blue-light);}
+.course-cover img{width:100%;height:100%;object-fit:cover;transition:transform .3s;}
+.course-card:hover .course-cover img{transform:scale(1.05);}
+.course-badge{position:absolute;top:10px;left:10px;color:#fff;font-size:10px;font-weight:700;letter-spacing:1px;padding:3px 10px;border-radius:100px;}
+.badge-work{background:var(--blue);}
+.badge-people{background:var(--blue-mid);}
+.badge-thinking{background:var(--red);}
+.course-body{padding:18px;flex:1;display:flex;flex-direction:column;gap:6px;}
+.course-cat{font-size:11px;font-weight:700;letter-spacing:2px;color:var(--red);text-transform:uppercase;}
+.course-name{font-size:15px;font-weight:700;color:var(--blue);line-height:1.35;}
+.course-trainer-row{display:flex;align-items:center;gap:8px;margin-top:4px;}
+.trainer-av{width:30px;height:30px;border-radius:50%;overflow:hidden;background:var(--blue-light);flex-shrink:0;border:2px solid var(--border);}
+.trainer-av img{width:100%;height:100%;object-fit:cover;}
+.trainer-nm{font-size:12px;color:var(--gray-dark);font-weight:600;}
+.course-desc{font-size:12px;color:var(--gray);line-height:1.6;}
+.course-footer{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:10px;border-top:1px solid var(--border);}
+.course-dur{font-size:11px;color:var(--gray);}
+.course-link{font-size:12px;color:var(--red);font-weight:700;}
+
+/* ═══════════════════════════════════════════
+   POPULAR / NEWS CARDS
+═══════════════════════════════════════════ */
+.popular-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.popular-card{background:#fff;border:1.5px solid var(--border);border-radius:14px;overflow:hidden;transition:all .2s;cursor:pointer;}
+.popular-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,48,135,.1);border-color:var(--blue-mid);}
+.pop-img{height:180px;overflow:hidden;position:relative;}
+.pop-img img{width:100%;height:100%;object-fit:cover;transition:transform .3s;}
+.popular-card:hover .pop-img img{transform:scale(1.05);}
+.pop-badge{position:absolute;top:12px;left:12px;background:var(--red);color:#fff;font-size:10px;font-weight:700;letter-spacing:1px;padding:3px 10px;border-radius:100px;}
+.pop-body{padding:18px;}
+.pop-name{font-size:15px;font-weight:700;color:var(--blue);margin-bottom:8px;line-height:1.4;}
+.pop-meta{display:flex;gap:12px;font-size:12px;color:var(--gray);}
+
+/* ═══════════════════════════════════════════
+   PROMO BANNER
+═══════════════════════════════════════════ */
+.promo-banner{background:linear-gradient(130deg,var(--blue) 0%,#0050c8 60%,var(--blue) 100%);border-radius:20px;padding:48px 56px;display:flex;align-items:center;justify-content:space-between;gap:32px;color:#fff;position:relative;overflow:hidden;}
+.promo-banner::after{content:'🎉';position:absolute;right:200px;top:50%;transform:translateY(-50%);font-size:120px;opacity:.07;pointer-events:none;}
+.promo-label{font-size:12px;font-weight:700;letter-spacing:2px;color:rgba(255,255,255,.7);margin-bottom:8px;}
+.promo-title{font-family:'Bebas Neue',sans-serif;font-size:40px;letter-spacing:1px;line-height:1.1;margin-bottom:12px;}
+.promo-title em{color:var(--red);font-style:normal;}
+.promo-desc{font-size:14px;color:rgba(255,255,255,.75);}
+.promo-cta{flex-shrink:0;}
+
+/* ═══════════════════════════════════════════
+   TRAINERS (home preview + full page)
+═══════════════════════════════════════════ */
+.trainers-grid-home{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+.trainer-card-sm{background:#fff;border:1.5px solid var(--border);border-radius:14px;overflow:hidden;transition:all .2s;}
+.trainer-card-sm:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,48,135,.1);border-color:var(--blue-mid);}
+.trainer-img-wrap{height:230px;overflow:hidden;background:var(--blue-light);}
+.trainer-img-wrap img{width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .3s;}
+.trainer-card-sm:hover .trainer-img-wrap img{transform:scale(1.04);}
+.trainer-body-sm{padding:16px;}
+.trainer-name-sm{font-size:15px;font-weight:700;color:var(--blue);}
+.trainer-role-sm{font-size:12px;color:var(--red);font-weight:600;margin-top:3px;}
+.trainer-tags-sm{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+.tag-sm{background:var(--blue-light);color:var(--blue);font-size:10px;font-weight:600;padding:3px 10px;border-radius:100px;}
+/* full trainer cards */
+.trainers-grid-full{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;}
+.trainer-profile{background:#fff;border:1.5px solid var(--border);border-radius:18px;overflow:hidden;display:flex;transition:all .2s;}
+.trainer-profile:hover{box-shadow:0 12px 40px rgba(0,48,135,.1);border-color:var(--blue-mid);transform:translateY(-2px);}
+.tp-photo{width:220px;flex-shrink:0;overflow:hidden;position:relative;}
+.tp-photo img{width:100%;height:100%;object-fit:cover;object-position:center top;}
+.tp-photo-overlay{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(0,48,135,.7),transparent);padding:14px;}
+.spec-tag{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);color:#fff;font-size:10px;font-weight:700;padding:2px 9px;border-radius:100px;display:inline-block;margin:2px 2px 0 0;}
+.tp-info{padding:28px;flex:1;display:flex;flex-direction:column;}
+.tp-name{font-size:20px;font-weight:800;color:var(--blue);margin-bottom:4px;}
+.tp-role{font-size:13px;color:var(--red);font-weight:700;margin-bottom:14px;}
+.tp-bio{font-size:13px;color:var(--gray-dark);line-height:1.75;margin-bottom:16px;}
+.tp-courses-lbl{font-size:11px;font-weight:700;letter-spacing:1.5px;color:var(--blue);text-transform:uppercase;margin-bottom:10px;}
+.tp-chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px;}
+.chip{background:var(--blue-light);color:var(--blue);font-size:11px;font-weight:600;padding:4px 12px;border-radius:100px;cursor:pointer;transition:all .18s;}
+.chip:hover{background:var(--blue);color:#fff;}
+.chip.red{background:#fef0f0;color:var(--red);}
+.chip.red:hover{background:var(--red);color:#fff;}
+.tp-actions{display:flex;gap:10px;margin-top:auto;}
+.t-soc{width:34px;height:34px;border-radius:8px;background:var(--bg2);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:13px;cursor:pointer;transition:all .18s;font-weight:700;color:var(--gray-dark);}
+.t-soc:hover{background:var(--blue);color:#fff;border-color:var(--blue);}
+.t-contact-btn{padding:8px 18px;border-radius:8px;border:none;background:var(--red);color:#fff;font-family:'Noto Sans Thai',sans-serif;font-size:12px;font-weight:700;cursor:pointer;transition:all .18s;margin-left:auto;}
+.t-contact-btn:hover{background:var(--dark-red);}
+
+/* ═══════════════════════════════════════════
+   REVIEWS
+═══════════════════════════════════════════ */
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.review-card{background:#fff;border:1.5px solid var(--border);border-radius:14px;padding:26px;position:relative;}
+.review-quote{font-size:52px;color:var(--blue-light);font-family:Georgia,serif;line-height:1;position:absolute;top:10px;left:18px;}
+.review-stars{color:#f5a623;font-size:14px;margin-bottom:12px;}
+.review-text{font-size:14px;color:var(--gray-dark);line-height:1.7;margin-bottom:20px;margin-top:26px;}
+.review-author{display:flex;align-items:center;gap:12px;}
+.review-av{width:44px;height:44px;border-radius:50%;overflow:hidden;background:var(--blue-light);flex-shrink:0;border:2px solid var(--border);}
+.review-av img{width:100%;height:100%;object-fit:cover;}
+.review-name{font-size:14px;font-weight:700;color:var(--blue);}
+.review-co{font-size:12px;color:var(--gray);}
+
+/* ═══════════════════════════════════════════
+   CLIENTS LOGO SCROLL
+═══════════════════════════════════════════ */
+.logo-scroll-wrap{overflow:hidden;position:relative;margin-bottom:32px;}
+.logo-scroll-wrap::before,.logo-scroll-wrap::after{content:'';position:absolute;top:0;bottom:0;width:100px;z-index:2;}
+.logo-scroll-wrap::before{left:0;background:linear-gradient(to right,var(--bg2),transparent);}
+.logo-scroll-wrap::after{right:0;background:linear-gradient(to left,var(--bg2),transparent);}
+.logo-track{display:flex;gap:20px;width:max-content;animation:scrollX 35s linear infinite;padding:14px 0;}
+.cl-logo{background:#fff;border:1.5px solid var(--border);border-radius:10px;padding:10px 24px;min-width:130px;height:52px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--gray-dark);white-space:nowrap;}
+
+/* ═══════════════════════════════════════════
+   NEWS / BLOG
+═══════════════════════════════════════════ */
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.news-card{background:#fff;border:1.5px solid var(--border);border-radius:14px;overflow:hidden;cursor:pointer;transition:all .2s;}
+.news-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,48,135,.1);border-color:var(--blue-mid);}
+.news-img{height:170px;overflow:hidden;background:var(--blue-light);}
+.news-img img{width:100%;height:100%;object-fit:cover;transition:transform .3s;}
+.news-card:hover .news-img img{transform:scale(1.05);}
+.news-body{padding:18px;}
+.news-date{font-size:11px;color:var(--gray);margin-bottom:6px;}
+.news-title{font-size:15px;font-weight:700;color:var(--blue);margin-bottom:8px;line-height:1.4;}
+.news-excerpt{font-size:13px;color:var(--gray-dark);line-height:1.6;}
+.news-read{font-size:12px;color:var(--red);font-weight:700;margin-top:12px;display:inline-block;}
+
+/* ═══════════════════════════════════════════
+   BLOG PAGE
+═══════════════════════════════════════════ */
+.blog-wrap{max-width:1140px;margin:0 auto;padding:64px 48px;display:grid;grid-template-columns:1fr 300px;gap:40px;}
+.featured-post{background:#fff;border:1.5px solid var(--border);border-radius:18px;overflow:hidden;margin-bottom:28px;cursor:pointer;transition:all .2s;}
+.featured-post:hover{border-color:var(--blue-mid);box-shadow:0 12px 40px rgba(0,48,135,.1);transform:translateY(-2px);}
+.feat-img{height:340px;overflow:hidden;position:relative;}
+.feat-img img{width:100%;height:100%;object-fit:cover;transition:transform .3s;}
+.featured-post:hover .feat-img img{transform:scale(1.03);}
+.feat-badge-tag{position:absolute;top:16px;left:16px;background:var(--red);color:#fff;font-size:11px;font-weight:700;letter-spacing:1px;padding:4px 14px;border-radius:100px;}
+.feat-body{padding:28px;}
+.feat-cat-tag{display:inline-block;background:var(--blue-light);color:var(--blue);font-size:11px;font-weight:700;letter-spacing:1px;padding:3px 12px;border-radius:100px;margin-bottom:12px;}
+.feat-title{font-size:22px;font-weight:800;color:var(--blue);line-height:1.35;margin-bottom:12px;}
+.feat-excerpt{font-size:14px;color:var(--gray-dark);line-height:1.75;margin-bottom:18px;}
+.feat-meta{display:flex;align-items:center;gap:12px;}
+.feat-author{display:flex;align-items:center;gap:8px;}
+.feat-author-img{width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid var(--border);overflow:hidden;}
+.feat-author-img img{width:100%;height:100%;object-fit:cover;}
+.feat-author-nm{font-size:13px;font-weight:700;color:var(--blue);}
+.feat-date{font-size:12px;color:var(--gray);margin-left:auto;}
+.feat-read{font-size:13px;color:var(--red);font-weight:700;}
+.posts-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:32px;}
+.post-card{background:#fff;border:1.5px solid var(--border);border-radius:14px;overflow:hidden;cursor:pointer;transition:all .2s;}
+.post-card:hover{border-color:var(--blue-mid);box-shadow:0 8px 28px rgba(0,48,135,.1);transform:translateY(-3px);}
+.post-img{height:150px;overflow:hidden;}
+.post-img img{width:100%;height:100%;object-fit:cover;transition:transform .3s;}
+.post-card:hover .post-img img{transform:scale(1.05);}
+.post-body{padding:16px;}
+.post-cat-tag{font-size:10px;font-weight:700;letter-spacing:1.5px;color:var(--red);text-transform:uppercase;margin-bottom:6px;}
+.post-title{font-size:14px;font-weight:700;color:var(--blue);line-height:1.4;margin-bottom:8px;}
+.post-excerpt{font-size:12px;color:var(--gray);line-height:1.6;margin-bottom:10px;}
+.post-foot{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--gray);}
+.post-read{font-size:12px;color:var(--red);font-weight:700;}
+/* sidebar */
+.sidebar-widget{background:#fff;border:1.5px solid var(--border);border-radius:14px;padding:22px;margin-bottom:22px;}
+.widget-title{font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--blue);margin-bottom:16px;display:flex;align-items:center;gap:8px;}
+.widget-title::after{content:'';flex:1;height:2px;background:var(--blue-light);}
+.cat-list li{padding:9px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;cursor:pointer;}
+.cat-list li:last-child{border:none;}
+.cat-list li:hover .cat-nm{color:var(--blue);}
+.cat-nm{font-size:13px;font-weight:600;color:var(--gray-dark);transition:color .15s;}
+.cat-cnt{background:var(--blue-light);color:var(--blue);font-size:11px;font-weight:700;padding:2px 9px;border-radius:100px;}
+.pop-post{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);cursor:pointer;}
+.pop-post:last-child{border:none;}
+.pop-post-img{width:60px;height:60px;border-radius:8px;overflow:hidden;flex-shrink:0;}
+.pop-post-img img{width:100%;height:100%;object-fit:cover;}
+.pop-post-title{font-size:12px;font-weight:700;color:var(--blue);line-height:1.35;margin-bottom:3px;}
+.pop-post-date{font-size:11px;color:var(--gray);}
+.tag-cloud{display:flex;flex-wrap:wrap;gap:7px;}
+.tag-pill{background:var(--bg2);border:1.5px solid var(--border);color:var(--gray-dark);font-size:12px;font-weight:600;padding:4px 12px;border-radius:100px;cursor:pointer;transition:all .18s;}
+.tag-pill:hover{background:var(--blue);color:#fff;border-color:var(--blue);}
+.cta-widget{background:linear-gradient(135deg,var(--blue) 0%,#0050c8 100%);color:#fff;border-radius:14px;padding:22px;text-align:center;margin-bottom:22px;}
+.cta-widget h3{font-family:'Bebas Neue',sans-serif;font-size:24px;margin-bottom:8px;}
+.cta-widget h3 em{color:var(--red);font-style:normal;}
+.cta-widget p{font-size:12px;color:rgba(255,255,255,.75);margin-bottom:14px;line-height:1.6;}
+
+/* SHARE BAR */
+.share-bar{background:var(--bg2);border-bottom:1px solid var(--border);padding:16px 48px;display:flex;justify-content:center;align-items:center;gap:14px;}
+.share-bar span{font-size:13px;font-weight:700;color:var(--gray-dark);}
+.share-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;border:none;transition:all .18s;font-family:'Noto Sans Thai',sans-serif;}
+.share-line{background:#06c755;color:#fff;}
+.share-fb-btn{background:#0866ff;color:#fff;}
+.share-copy{background:var(--bg2);border:1.5px solid var(--border);color:var(--gray-dark);}
+.share-copy:hover{background:var(--blue);color:#fff;border-color:var(--blue);}
+.load-more-btn{display:block;margin:0 auto;padding:11px 36px;border-radius:100px;border:2px solid var(--border);background:#fff;color:var(--blue);font-family:'Noto Sans Thai',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;}
+.load-more-btn:hover{background:var(--blue);color:#fff;border-color:var(--blue);}
+
+/* ═══════════════════════════════════════════
+   CONTACT PAGE
+═══════════════════════════════════════════ */
+.quick-actions{background:var(--bg2);border-bottom:1px solid var(--border);padding:20px 48px;}
+.quick-inner{max-width:1140px;margin:0 auto;display:flex;justify-content:center;gap:14px;flex-wrap:wrap;}
+.quick-btn{display:flex;align-items:center;gap:10px;padding:13px 22px;border-radius:12px;font-family:'Noto Sans Thai',sans-serif;font-size:14px;font-weight:700;cursor:pointer;border:none;transition:all .2s;text-decoration:none;}
+.quick-btn:hover{transform:translateY(-2px);}
+.qb-phone{background:var(--blue);color:#fff;} .qb-phone:hover{box-shadow:0 6px 20px rgba(0,48,135,.25);}
+.qb-line{background:#06c755;color:#fff;} .qb-line:hover{box-shadow:0 6px 20px rgba(6,199,85,.3);}
+.qb-fb-btn{background:#0866ff;color:#fff;} .qb-fb-btn:hover{box-shadow:0 6px 20px rgba(8,102,255,.3);}
+.qb-email{background:var(--red);color:#fff;} .qb-email:hover{box-shadow:0 6px 20px rgba(204,0,0,.3);}
+
+.contact-wrap{max-width:1140px;margin:0 auto;padding:64px 48px;display:grid;grid-template-columns:1fr 1fr;gap:48px;}
+.form-card{background:#fff;border:1.5px solid var(--border);border-radius:18px;padding:36px;}
+.form-title{font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--blue);margin-bottom:6px;letter-spacing:1px;}
+.form-title em{color:var(--red);font-style:normal;}
+.form-sub{font-size:13px;color:var(--gray-dark);margin-bottom:26px;}
+.form-group{margin-bottom:16px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px;}
+label{display:block;font-size:12px;font-weight:700;color:var(--gray-dark);margin-bottom:5px;letter-spacing:.5px;}
+label .req{color:var(--red);}
+input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;padding:11px 13px;border:1.5px solid var(--border);border-radius:8px;font-family:'Noto Sans Thai',sans-serif;font-size:14px;color:var(--black);background:var(--bg2);transition:border-color .2s;outline:none;}
+input:focus,select:focus,textarea:focus{border-color:var(--blue-mid);background:#fff;}
+textarea{resize:vertical;min-height:110px;}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:15px;}
+.checkbox-group{display:flex;flex-direction:column;gap:9px;margin-bottom:18px;}
+.checkbox-item{display:flex;align-items:center;gap:9px;cursor:pointer;}
+.checkbox-item input[type=checkbox]{width:16px;height:16px;accent-color:var(--blue);cursor:pointer;flex-shrink:0;}
+.checkbox-item span{font-size:13px;color:var(--gray-dark);}
+.submit-btn{width:100%;padding:14px;border-radius:10px;border:none;background:var(--red);color:#fff;font-family:'Noto Sans Thai',sans-serif;font-size:15px;font-weight:700;cursor:pointer;transition:all .2s;}
+.submit-btn:hover{background:var(--dark-red);transform:translateY(-1px);box-shadow:0 6px 20px rgba(204,0,0,.3);}
+.form-note{font-size:11px;color:var(--gray);margin-top:10px;text-align:center;line-height:1.6;}
+.success-msg{display:none;text-align:center;padding:40px 20px;}
+.success-msg .check{font-size:64px;margin-bottom:16px;}
+.success-msg h3{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--blue);margin-bottom:8px;}
+.success-msg p{font-size:14px;color:var(--gray-dark);}
+.info-panel{}
+.info-title{font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--blue);margin-bottom:6px;letter-spacing:1px;}
+.info-title em{color:var(--red);font-style:normal;}
+.info-sub{font-size:13px;color:var(--gray-dark);margin-bottom:24px;}
+.contact-item{display:flex;gap:14px;padding:16px;background:#fff;border:1.5px solid var(--border);border-radius:14px;margin-bottom:12px;transition:all .2s;cursor:pointer;text-decoration:none;color:inherit;}
+.contact-item:hover{border-color:var(--blue-mid);box-shadow:0 4px 16px rgba(0,48,135,.08);transform:translateX(4px);}
+.ci-icon{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.ci-blue{background:var(--blue-light);}
+.ci-green{background:#e6f9ed;}
+.ci-fb-bg{background:#e8f0ff;}
+.ci-red{background:#fef0f0;}
+.ci-dark{background:#f0f0f0;}
+.ci-text .ci-label{font-size:11px;font-weight:700;letter-spacing:1px;color:var(--gray);text-transform:uppercase;margin-bottom:2px;}
+.ci-text .ci-value{font-size:14px;font-weight:700;color:var(--blue);}
+.ci-text .ci-hint{font-size:12px;color:var(--gray);margin-top:2px;}
+.map-wrap{border-radius:14px;overflow:hidden;border:1.5px solid var(--border);margin-top:20px;height:200px;background:var(--blue-light);}
+.map-wrap iframe{width:100%;height:100%;border:none;}
+.social-connect{background:var(--blue);border-radius:14px;padding:22px;color:#fff;margin-top:14px;}
+.social-connect h4{font-size:14px;font-weight:700;margin-bottom:14px;opacity:.9;}
+.social-btns-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+.soc-big{display:flex;align-items:center;gap:9px;padding:11px 14px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;border:none;transition:all .18s;text-decoration:none;font-family:'Noto Sans Thai',sans-serif;}
+.soc-big:hover{transform:translateY(-2px);}
+.soc-line{background:#06c755;color:#fff;}
+.soc-fb{background:#0866ff;color:#fff;}
+.soc-tiktok{background:#000;color:#fff;}
+.soc-yt{background:#ff0000;color:#fff;}
+
+/* ═══════════════════════════════════════════
+   COURSES FILTER BAR (full page)
+═══════════════════════════════════════════ */
+.filter-bar{background:#fff;border-bottom:1px solid var(--border);padding:18px 48px;position:sticky;top:70px;z-index:800;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.filter-label{font-size:12px;font-weight:700;letter-spacing:1px;color:var(--gray);text-transform:uppercase;margin-right:4px;}
+.ftab{padding:8px 20px;border-radius:100px;border:2px solid var(--border);background:#fff;color:var(--gray-dark);font-family:'Noto Sans Thai',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;}
+.ftab.active,.ftab:hover{background:var(--blue);color:#fff;border-color:var(--blue);}
+.ftab.red.active,.ftab.red:hover{background:var(--red);border-color:var(--red);}
+.no-result{text-align:center;padding:60px 20px;color:var(--gray);}
+
+/* ═══════════════════════════════════════════
+   CTA STRIP
+═══════════════════════════════════════════ */
+.cta-strip{background:var(--blue);color:#fff;padding:56px 48px;text-align:center;}
+.cta-strip h2{font-family:'Bebas Neue',sans-serif;font-size:42px;margin-bottom:12px;}
+.cta-strip h2 em{color:var(--red);font-style:normal;}
+.cta-strip p{font-size:14px;color:rgba(255,255,255,.75);margin-bottom:28px;}
+.cta-strip .cta-actions{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;}
+
+/* ═══════════════════════════════════════════
+   POPUP
+═══════════════════════════════════════════ */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(4px);z-index:1000;align-items:center;justify-content:center;padding:20px;}
+.overlay.open{display:flex;}
+.popup-box{background:#fff;border-radius:18px;max-width:720px;width:100%;max-height:88vh;overflow-y:auto;display:flex;animation:popIn .25s ease;position:relative;}
+.popup-media{width:240px;flex-shrink:0;overflow:hidden;border-radius:18px 0 0 18px;position:relative;background:var(--blue-light);}
+.popup-media img{width:100%;height:100%;object-fit:cover;}
+.popup-media-overlay{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(0,48,135,.85),transparent);padding:18px;color:#fff;}
+.pmo-trainer{display:flex;align-items:center;gap:10px;margin-bottom:6px;}
+.pmo-trainer img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.5);}
+.pmo-name{font-size:13px;font-weight:700;}
+.pmo-role{font-size:11px;opacity:.8;}
+.popup-body{padding:32px;flex:1;}
+.popup-cat{font-size:11px;font-weight:700;letter-spacing:2px;color:var(--red);margin-bottom:8px;text-transform:uppercase;}
+.popup-title{font-size:20px;font-weight:800;color:var(--blue);margin-bottom:20px;line-height:1.3;}
+.popup-sec{font-size:11px;font-weight:700;letter-spacing:1.5px;color:var(--blue);text-transform:uppercase;margin-bottom:9px;margin-top:16px;}
+.popup-obj li{font-size:13px;color:var(--gray-dark);padding:7px 0;border-bottom:1px solid var(--border);display:flex;gap:10px;align-items:flex-start;line-height:1.6;}
+.popup-obj li::before{content:'✓';color:var(--red);font-weight:700;flex-shrink:0;}
+.popup-outline{font-size:13px;color:var(--gray-dark);line-height:1.9;margin-bottom:20px;}
+.popup-acts{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;}
+.popup-share-btn{padding:9px 18px;border-radius:8px;border:2px solid var(--border);background:#fff;font-family:'Noto Sans Thai',sans-serif;font-size:13px;font-weight:700;cursor:pointer;color:var(--gray-dark);transition:all .18s;}
+.popup-share-btn:hover{border-color:var(--blue);color:var(--blue);}
+.popup-enroll-btn{padding:9px 22px;border-radius:8px;border:none;background:var(--red);color:#fff;font-family:'Noto Sans Thai',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all .18s;}
+.popup-enroll-btn:hover{background:var(--dark-red);}
+.popup-close{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:50%;background:var(--bg2);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;transition:all .18s;color:var(--gray-dark);}
+.popup-close:hover{background:var(--red);color:#fff;border-color:var(--red);}
+
+/* ═══════════════════════════════════════════
+   CLIENTS POPUP
+═══════════════════════════════════════════ */
+.ind-tabs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:20px;}
+.ind-tab{padding:5px 14px;border-radius:100px;border:1.5px solid var(--border);background:#fff;font-family:'Noto Sans Thai',sans-serif;font-size:12px;font-weight:700;cursor:pointer;color:var(--gray-dark);transition:all .18s;}
+.ind-tab.active,.ind-tab:hover{background:var(--blue);color:#fff;border-color:var(--blue);}
+.ind-logos{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;}
+.ind-logo-item{background:var(--bg2);border:1.5px solid var(--border);border-radius:8px;padding:12px 8px;text-align:center;font-size:12px;font-weight:700;color:var(--gray-dark);}
+
+/* ═══════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════ */
+footer{background:var(--blue);color:#fff;padding:56px 48px 0;}
+.footer-grid{max-width:1140px;margin:0 auto;display:grid;grid-template-columns:2.2fr 1fr 1fr;gap:48px;padding-bottom:44px;border-bottom:1px solid rgba(255,255,255,.15);}
+.footer-logo{font-family:'Bebas Neue',sans-serif;font-size:30px;margin-bottom:14px;}
+.footer-logo em{color:var(--red);font-style:normal;}
+.footer-desc{font-size:13px;color:rgba(255,255,255,.7);line-height:1.8;margin-bottom:18px;max-width:380px;}
+.footer-addr{font-size:13px;color:rgba(255,255,255,.6);line-height:1.9;}
+.footer-socials{display:flex;gap:9px;margin-top:18px;}
+.footer-soc{width:36px;height:36px;border-radius:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:15px;cursor:pointer;transition:all .18s;}
+.footer-soc:hover{background:var(--red);border-color:var(--red);}
+.footer-col h4{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:16px;color:rgba(255,255,255,.85);}
+.footer-links li{margin-bottom:9px;}
+.footer-links a{font-size:13px;color:rgba(255,255,255,.6);transition:color .15s;cursor:pointer;}
+.footer-links a:hover{color:#fff;}
+.footer-ci{display:flex;align-items:flex-start;gap:9px;font-size:13px;color:rgba(255,255,255,.65);margin-bottom:10px;line-height:1.6;}
+.footer-ci .ic{color:var(--red);flex-shrink:0;margin-top:2px;}
+.footer-bottom{max-width:1140px;margin:0 auto;padding:18px 0;display:flex;justify-content:space-between;font-size:12px;color:rgba(255,255,255,.4);}
+
+/* ═══════════════════════════════════════════
+   FLOATING CHAT
+═══════════════════════════════════════════ */
+.float-chat{position:fixed;bottom:26px;right:26px;display:flex;flex-direction:column;gap:9px;z-index:999;}
+.float-btn{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:21px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.2);border:none;transition:transform .2s;text-decoration:none;}
+.float-btn:hover{transform:scale(1.1);}
+.float-line{background:#06c755;}
+.float-fb{background:#0866ff;}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════ */
+@media(max-width:1024px){
+  .trainers-grid-home{grid-template-columns:repeat(2,1fr);}
+  .whyus-grid{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:960px){
+  nav{padding:0 20px;} .topbar{display:none;} .nav-search{display:none;}
+  .hero,.page-hero,.section,.filter-bar,.quick-actions,.share-bar{padding-left:20px;padding-right:20px;}
+  .hero-inner{grid-template-columns:1fr;gap:36px;}
+  .courses-grid,.popular-grid,.reviews-grid,.news-grid,.posts-grid{grid-template-columns:1fr 1fr;}
+  .trainers-grid-full{grid-template-columns:1fr;}
+  .stats-inner{grid-template-columns:repeat(2,1fr);}
+  .promo-banner{flex-direction:column;text-align:center;padding:36px 24px;}
+  .footer-grid{grid-template-columns:1fr;gap:28px;}
+  .contact-wrap,.blog-wrap{grid-template-columns:1fr;padding:36px 20px;}
+  .form-row{grid-template-columns:1fr;}
+}
+@media(max-width:600px){
+  .courses-grid,.popular-grid,.reviews-grid,.news-grid,.posts-grid,.whyus-grid{grid-template-columns:1fr;}
+  .popup-box{flex-direction:column;}
+  .popup-media{width:100%;height:200px;border-radius:18px 18px 0 0;}
+  .hero h1{font-size:40px;}
+  .sec-title{font-size:34px;}
+  .trainers-grid-home{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- ───────── TOPBAR ───────── -->
+<div class="topbar">
+  <a href="tel:[เบอร์โทร]">📞 โทรหาเรา</a>
+  <a href="mailto:[อีเมล]">✉ อีเมล</a>
+  <a onclick="goTo('courses')" style="cursor:pointer">หลักสูตร</a>
+  <a onclick="goTo('trainers')" style="cursor:pointer">วิทยากร</a>
+  <a onclick="goTo('blog')" style="cursor:pointer">บทความ</a>
+  <a onclick="goTo('contact')" style="cursor:pointer">ติดต่อเรา</a>
+</div>
+
+<!-- ───────── NAVBAR ───────── -->
+<nav>
+  <div class="logo" onclick="goTo('home')">
+    <span class="logo-main">More</span><span class="logo-plus">++</span><span class="logo-sub">Training</span>
+  </div>
+  <ul class="nav-links">
+    <li><a id="nav-courses" onclick="goTo('courses')">Course &amp; Solution</a></li>
+    <li><a id="nav-trainers" onclick="goTo('trainers')">วิทยากร</a></li>
+    <li><a id="nav-blog" onclick="goTo('blog')">บทความ</a></li>
+    <li><a id="nav-contact" onclick="goTo('contact')">Contact Us</a></li>
+  </ul>
+  <div class="nav-search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input type="text" id="globalSearch" placeholder="ค้นหาหลักสูตร..." onkeydown="if(event.key==='Enter'){goTo('courses');setTimeout(()=>applyFilter(),50);}">
+  </div>
+  <button class="btn btn-primary" onclick="goTo('contact')">ติดต่อเรา</button>
+</nav>
+
+<!-- ══════════════════════════════════════════════════
+     PAGE: HOME
+══════════════════════════════════════════════════ -->
+<div id="page-home" class="page active">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-badge"><span class="hero-badge-dot"></span>BETTER TOGETHER</div>
+        <h1>พัฒนาคน<br>ขับเคลื่อน<em>องค์กร</em></h1>
+        <p class="hero-desc">More Training บริษัทด้านการพัฒนาบุคลากรทุกระดับ ครอบคลุม 3 แกนหลัก<br>ด้วยหลักสูตร In-house Training ออกแบบเฉพาะองค์กรของคุณ</p>
+        <div class="hero-actions">
+          <button class="btn-white" onclick="goTo('courses')">ดูหลักสูตรทั้งหมด</button>
+          <button class="btn btn-primary" onclick="goTo('contact')">ขอใบเสนอราคา</button>
+        </div>
+      </div>
+      <div class="hero-3pillars">
+        <div class="pillar-card"><div class="pillar-icon">🎯</div><div><h3>เก่งงาน (Work)</h3><p>พัฒนาทักษะเฉพาะทางและความเป็นมืออาชีพ เพิ่มประสิทธิภาพในการทำงาน</p></div></div>
+        <div class="pillar-card"><div class="pillar-icon">👥</div><div><h3>เก่งคน (People)</h3><p>เสริมสร้าง Soft Skills การสื่อสาร และภาวะผู้นำในทุกระดับองค์กร</p></div></div>
+        <div class="pillar-card"><div class="pillar-icon">💡</div><div><h3>เก่งคิด (Thinking)</h3><p>ปรับจูน Mindset และกระบวนการคิดเชิงกลยุทธ์และสร้างสรรค์</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stats-inner">
+      <div class="stat"><div class="stat-num">500<em>+</em></div><div class="stat-lbl">Companies</div></div>
+      <div class="stat"><div class="stat-num">XXX<em>+</em></div><div class="stat-lbl">Training Courses</div></div>
+      <div class="stat"><div class="stat-num">10K<em>+</em></div><div class="stat-lbl">Employees Trained</div></div>
+      <div class="stat"><div class="stat-num">98<em>%</em></div><div class="stat-lbl">Satisfaction</div></div>
+    </div>
+  </div>
+
+  <!-- WHY US -->
+  <section class="section bg2">
+    <div class="inner">
+      <div class="sec-header">
+        <span class="sec-label">Why Choose Us</span>
+        <h2 class="sec-title">ทำไมต้อง<em>More Training?</em></h2>
+        <p class="sec-sub">เราไม่ได้แค่สอน — เราออกแบบประสบการณ์การเรียนรู้ที่ตอบโจทย์องค์กรของคุณ</p>
+      </div>
+      <div class="whyus-grid">
+        <div class="why-card"><div class="why-icon">🎓</div><h3>Comprehensive Curriculum</h3><p>หลักสูตรครอบคลุม 360 องศา ผ่าน 3 แกนหลัก Work · People · Thinking ตามทันทุกเทรนด์</p></div>
+        <div class="why-card"><div class="why-icon">✂️</div><h3>Tailor-made Solution</h3><p>เป็น Partner ออกแบบหลักสูตรและแผนพัฒนาที่ตอบโจทย์ปัญหาเฉพาะขององค์กรคุณ</p></div>
+        <div class="why-card"><div class="why-icon">🏆</div><h3>Expert Trainers</h3><p>วิทยากรที่มีความเชี่ยวชาญและประสบการณ์จริงจากหลากหลายอุตสาหกรรม</p></div>
+        <div class="why-card"><div class="why-icon">⚡</div><h3>Active Workshop</h3><p>กระตุ้นให้ผู้เรียนดึงศักยภาพออกมาผ่านกระบวนการคิดและ Workshop ที่เข้มข้น</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POPULAR COURSES -->
+  <section class="section">
+    <div class="inner">
+      <div class="sec-header">
+        <span class="sec-label">Popular</span>
+        <h2 class="sec-title">หลักสูตร<em>ยอดนิยม</em></h2>
+        <p class="sec-sub">หลักสูตรที่องค์กรชั้นนำเลือกใช้มากที่สุด</p>
+      </div>
+      <div class="popular-grid">
+        <div class="popular-card" onclick="openCourse('Service Dialogue &amp; Complaint Handling','WORK','https://images.unsplash.com/photo-1556761175-4b46a572b786?w=700&q=80','อาจารย์จอมพล','Senior Trainer','https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=80')">
+          <div class="pop-img"><img src="https://images.unsplash.com/photo-1556761175-4b46a572b786?w=600&q=80" alt="" loading="lazy"><span class="pop-badge">🔥 ยอดนิยม</span></div>
+          <div class="pop-body"><div class="pop-name">Service Dialogue &amp; Complaint Handling</div><div class="pop-meta"><span>🎯 Work</span><span>👨‍💼 อาจารย์จอมพล</span></div></div>
+        </div>
+        <div class="popular-card" onclick="openCourse('ภาวะผู้นำ (Leadership)','PEOPLE','https://images.unsplash.com/photo-1551836022-deb4988cc6c0?w=700&q=80','อาจารย์จอมพล','Senior Trainer','https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=80')">
+          <div class="pop-img"><img src="https://images.unsplash.com/photo-1551836022-deb4988cc6c0?w=600&q=80" alt="" loading="lazy"><span class="pop-badge">⭐ แนะนำ</span></div>
+          <div class="pop-body"><div class="pop-name">ภาวะผู้นำ (Leadership)</div><div class="pop-meta"><span>👥 People</span><span>👨‍💼 อาจารย์จอมพล</span></div></div>
+        </div>
+        <div class="popular-card" onclick="openCourse('ทัศนคติ &amp; Mindset','THINKING','https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=700&q=80','อาจารย์จอมพล','Senior Trainer','https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=80')">
+          <div class="pop-img"><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&q=80" alt="" loading="lazy"><span class="pop-badge">💡 Trending</span></div>
+          <div class="pop-body"><div class="pop-name">ทัศนคติ &amp; Mindset</div><div class="pop-meta"><span>💡 Thinking</span><span>👨‍💼 อาจารย์จอมพล</span></div></div>
+        </div>
+      </div>
+      <div class="more-center"><button class="btn btn-outline" onclick="goTo('courses')">ดูหลักสูตรทั้งหมด →</button></div>
+    </div>
+  </section>
+
+  <!-- PROMO -->
+  <section class="section bg2">
+    <div class="inner">
+      <div class="promo-banner">
+        <div>
+          <div class="promo-label">LIMITED OFFER</div>
+          <div class="promo-title">โปรโมชั่น<em>พิเศษ</em><br>สำหรับองค์กร</div>
+          <p class="promo-desc">สมัครแพ็กเกจ In-house Training ภายในเดือนนี้ รับส่วนลดพิเศษ<br>และบริการออกแบบหลักสูตรเฉพาะองค์กรโดยไม่มีค่าใช้จ่ายเพิ่มเติม</p>
+        </div>
+        <div class="promo-cta"><button class="btn btn-primary" style="font-size:15px;padding:14px 32px;" onclick="goTo('contact')">รับโปรโมชั่นนี้ →</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRAINERS PREVIEW -->
+  <section class="section">
+    <div class="inner">
+      <div class="sec-header">
+        <span class="sec-label">Our Experts</span>
+        <h2 class="sec-title">ทำเนียบ<em>วิทยากร</em></h2>
+        <p class="sec-sub">วิทยากรและที่ปรึกษาผู้เชี่ยวชาญที่มีประสบการณ์จริงจากหลากหลายอุตสาหกรรม</p>
+      </div>
+      <div class="trainers-grid-home">
+        <div class="trainer-card-sm"><div class="trainer-img-wrap"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80" alt="" loading="lazy"></div><div class="trainer-body-sm"><div class="trainer-name-sm">อาจารย์จอมพล / ดร.จอมพล</div><div class="trainer-role-sm">Senior Trainer &amp; Consultant</div><div class="trainer-tags-sm"><span class="tag-sm">Leadership</span><span class="tag-sm">Communication</span><span class="tag-sm">Service</span></div></div></div>
+        <div class="trainer-card-sm"><div class="trainer-img-wrap"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80" alt="" loading="lazy"></div><div class="trainer-body-sm"><div class="trainer-name-sm">วิทยากร ท่านที่ 2</div><div class="trainer-role-sm">Consultant / Trainer</div><div class="trainer-tags-sm"><span class="tag-sm">Mindset</span><span class="tag-sm">Thinking</span></div></div></div>
+        <div class="trainer-card-sm"><div class="trainer-img-wrap"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&q=80" alt="" loading="lazy"></div><div class="trainer-body-sm"><div class="trainer-name-sm">วิทยากร ท่านที่ 3</div><div class="trainer-role-sm">Senior Trainer</div><div class="trainer-tags-sm"><span class="tag-sm">Team Building</span><span class="tag-sm">Coaching</span></div></div></div>
+        <div class="trainer-card-sm"><div class="trainer-img-wrap"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&q=80" alt="" loading="lazy"></div><div class="trainer-body-sm"><div class="trainer-name-sm">วิทยากร ท่านที่ 4</div><div class="trainer-role-sm">Consultant</div><div class="trainer-tags-sm"><span class="tag-sm">Strategy</span><span class="tag-sm">Design Thinking</span></div></div></div>
+      </div>
+      <div class="more-center"><button class="btn btn-outline" onclick="goTo('trainers')">ดูวิทยากรทั้งหมด →</button></div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="section bg2">
+    <div class="inner">
+      <div class="sec-header">
+        <span class="sec-label">Testimonials</span>
+        <h2 class="sec-title">เสียงจาก<em>ลูกค้าจริง</em></h2>
+      </div>
+      <div class="reviews-grid">
+        <div class="review-card"><div class="review-quote">"</div><div class="review-stars">★★★★★</div><div class="review-text">หลักสูตรตอบโจทย์มาก วิทยากรมีประสบการณ์จริง พนักงานนำไปใช้ได้ทันทีหลังอบรม ผลลัพธ์ที่ได้เกินความคาดหมาย</div><div class="review-author"><div class="review-av"><img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=100&q=80" alt="" loading="lazy"></div><div><div class="review-name">HR Manager</div><div class="review-co">บริษัทชั้นนำ ภาคการเงิน</div></div></div></div>
+        <div class="review-card"><div class="review-quote">"</div><div class="review-stars">★★★★★</div><div class="review-text">ทีม More Training ออกแบบหลักสูตรให้เฉพาะองค์กรเราโดยไม่ต้องอธิบายมาก เขาเข้าใจปัญหาและนำเสนอโซลูชันที่ตรงประเด็น</div><div class="review-author"><div class="review-av"><img src="https://images.unsplash.com/photo-1494790108755-2616b9e77b10?w=100&q=80" alt="" loading="lazy"></div><div><div class="review-name">Training Manager</div><div class="review-co">บริษัทอุตสาหกรรมการผลิต</div></div></div></div>
+        <div class="review-card"><div class="review-quote">"</div><div class="review-stars">★★★★★</div><div class="review-text">Workshop เข้มข้นมาก ผู้เข้าร่วมได้ฝึกจริงและเปิดมุมมองใหม่ๆ บรรยากาศการเรียนรู้ดีเยี่ยม อยากจัดอีกครั้งในปีหน้า</div><div class="review-author"><div class="review-av"><img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=100&q=80" alt="" loading="lazy"></div><div><div class="review-name">L&amp;D Director</div><div class="review-co">ธนาคารชั้นนำ</div></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLIENTS -->
+  <section class="section">
+    <div class="inner">
+      <div class="sec-header">
+        <span class="sec-label">Our Clients</span>
+        <h2 class="sec-title">ลูกค้า<em>ของเรา</em></h2>
+        <p class="sec-sub">บริษัทและองค์กรชั้นนำที่ไว้วางใจ More Training มากกว่า 500 แห่ง</p>
+      </div>
+      <div class="logo-scroll-wrap">
+        <div class="logo-track">
+          <div class="cl-logo">SCB Bank</div><div class="cl-logo">ThaiBev</div><div class="cl-logo">CPF</div><div class="cl-logo">DHL</div><div class="cl-logo">Nissan</div><div class="cl-logo">Krung Thai</div><div class="cl-logo">PTT</div><div class="cl-logo">AIS</div><div class="cl-logo">Central</div><div class="cl-logo">True Corp</div><div class="cl-logo">KBANK</div><div class="cl-logo">Makro</div><div class="cl-logo">Thai Airways</div><div class="cl-logo">Siam Cement</div><div class="cl-logo">BDMS</div>
+          <div class="cl-logo">SCB Bank</div><div class="cl-logo">ThaiBev</div><div class="cl-logo">CPF</div><div class="cl-logo">DHL</div><div class="cl-logo">Nissan</div><div class="cl-logo">Krung Thai</div><div class="cl-logo">PTT</div><div class="cl-logo">AIS</div><div class="cl-logo">Central</div><div class="cl-logo">True Corp</div><div class="cl-logo">KBANK</div><div class="cl-logo">Makro</div><div class="cl-logo">Thai Airways</div><div class="cl-logo">Siam Cement</div><div class="cl-logo">BDMS</div>
+        </div>
+      </div>
+      <div class="more-center"><button class="btn btn-outline" onclick="openClientsModal()">ดูลูกค้าทั้งหมด จำแนกตามอุตสาหกรรม →</button></div>
+    </div>
+  </section>
+
+  <!-- NEWS PREVIEW -->
+  <section class="section bg2">
+    <div class="inner">
+      <div class="sec-header">
+        <span class="sec-label">Insights &amp; Blog</span>
+        <h2 class="sec-title">บทความ<em>&amp; ข่าวสาร</em></h2>
+      </div>
+      <div class="news-grid">
+        <div class="news-card" onclick="goTo('blog')"><div class="news-img"><img src="https://images.unsplash.com/photo-1556761175-4b46a572b786?w=600&q=80" alt="" loading="lazy"></div><div class="news-body"><div class="news-date">📅 มีนาคม 2026</div><div class="news-title">5 เทคนิค Service Dialogue ที่ทีมบริการต้องรู้</div><div class="news-excerpt">การสื่อสารในงานบริการที่ดีไม่ใช่แค่พูดให้ไพเราะ แต่คือการเข้าใจลูกค้าอย่างแท้จริง...</div><span class="news-read">อ่านต่อ →</span></div></div>
+        <div class="news-card" onclick="goTo('blog')"><div class="news-img"><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&q=80" alt="" loading="lazy"></div><div class="news-body"><div class="news-date">📅 กุมภาพันธ์ 2026</div><div class="news-title">Growth Mindset คืออะไร ทำไมองค์กรต้องสนใจ</div><div class="news-excerpt">Mindset ของพนักงานส่งผลโดยตรงต่อประสิทธิภาพและวัฒนธรรมองค์กร...</div><span class="news-read">อ่านต่อ →</span></div></div>
+        <div class="news-card" onclick="goTo('blog')"><div class="news-img"><img src="https://images.unsplash.com/photo-1551836022-deb4988cc6c0?w=600&q=80" alt="" loading="lazy"></div><div class="news-body"><div class="news-date">📅 มกราคม 2026</div><div class="news-title">Leadership ในยุค Digital — ผู้นำต้องปรับตัวอย่างไร</div><div class="news-excerpt">การนำทีมในยุคดิจิทัลต้องการทักษะใหม่ที่แตกต่างจากเดิม มาเรียนรู้ไปด้วยกัน...</div><span class="news-read">อ่านต่อ →</span></div></div>
+      </div>
+      <div class="more-center"><button class="btn btn-outline" onclick="goTo('blog')">ดูบทความทั้งหมด →</button></div>
+    </div>
+  </section>
+
+</div><!-- /page-home -->
+
+<!-- ══════════════════════════════════════════════════
+     PAGE: COURSES
+══════════════════════════════════════════════════ -->
+<div id="page-courses" class="page">
+  <div class="page-hero">
+    <div class="breadcrumb"><span onclick="goTo('home')">หน้าแรก</span> / หลักสูตรทั้งหมด</div>
+    <h1>Course <em>&amp; Solution</em></h1>
+    <p>หลักสูตรครอบคลุม 360 องศา พัฒนาบุคลากรทุกระดับผ่าน 3 แกนหลัก</p>
+  </div>
+  <div class="filter-bar">
+    <span class="filter-label">หมวด:</span>
+    <button class="ftab active" onclick="filterTab('all',this)">ทั้งหมด</button>
+    <button class="ftab" onclick="filterTab('work',this)">🎯 เก่งงาน (Work)</button>
+    <button class="ftab" onclick="filterTab('people',this)">👥 เก่งคน (People)</button>
+    <button class="ftab red" onclick="filterTab('thinking',this)">💡 เก่งคิด (Thinking)</button>
+  </div>
+  <section class="section">
+    <div class="inner">
+      <div class="courses-grid" id="coursesGrid">
+
+        <div class="course-card" data-cat="work" onclick="openCourse('Service Dialogue &amp; Complaint Handling','WORK','https://images.unsplash.com/photo-1556761175-4b46a572b786?w=700&q=80','อาจารย์จอมพล','Senior Trainer','https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=80')">
+          <div class="course-cover"><img src="https://images.unsplash.com/photo-1556761175-4b46a572b786?w=700&q=80" alt="" loading="lazy"><span class="course-badge badge-work">WORK</span></div>
+          <div class="course-body"><div class="course-cat">เก่งงาน</div><div class="course-name">Service Dialogue &amp; Complaint Handling</div><div class="course-trainer-row"><div class="trainer-av"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=80" alt=""></div><div class="trainer-nm">อาจารย์จอมพล</div></div><div class="course-desc">เทคนิคการสื่อสารในงานบริการ การรับมือข้อร้องเรียนอย่างมืออาชีพ</div><div class="course-footer"><span class="course-dur">⏱ 1–2 วัน</span><span class="course-link">ดูรายละเอียด →</span></div></div>
+        </div>
+
+        <div class="course-card" data-cat="work" onclick="openCourse('การบริหารเวลาและการจัดลำดับความสำคัญ','WORK','https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=700&q=80','ดร.จอมพล','Senior Consultant','https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=80')">
+          <div class="course-cover"><img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=700&q=80" alt="" loading="lazy"><span class="course-badge badge-work">WORK</span></div>
+          <div class="course-body"><div class="course-cat">เก่งงาน</div><div class="course-name">การบริหารเวลาและการจัดลำดับความสำคัญ</div><div class="course-trainer-row"><div class="trainer-av"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=80" alt=""></div><div class="trainer-nm">ดร.จอมพล</div></div><div class="course-desc">เพิ่มประสิทธิภาพการทำงาน บริหารเวลาให้คุ้มค่าสูงสุด</div><div class="course-footer"><span class="course-dur">⏱ 1 วัน</span><span class="course-link">ดูรายละเอียด →</span></div></div>
+        </div>
+
+        <div class="course-card" data-cat="work" onclick="openCourse('เทคนิคการนำเสนองานอย่างมืออาชีพ','WORK','https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=700&q=80','วิทยากร','Trainer','https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=300&q=80')">
+          <div class="course-cover"><img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=700&q=80" alt="" loading="lazy"><span class="course-badge badge-work">WORK</span></div>
+          <div class="course-body"><div class="course-cat">เก่งงาน</div><div class="course-name">เทคนิคการนำเสนองานอย่างมืออาชีพ</div><div class="course-trainer-row"><div class="trainer-av"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=300&q=80" alt=""></div><div class="trainer-nm">วิทยากร</div></div><div class="course-desc">สร้างความน่าสนใจในการพรีเซนต์งาน ดึงดูดความสนใจผู้ฟัง</div><div class="course-footer"><span class="course-dur">⏱ 1 วัน</span><span class="course-link">ดูรายละเอียด →</span></div></div>
+        </div>
+
+        <div class="course-card" data-cat="work" onclick="openCourse('Problem Solving &amp; Decision Making','WORK','https://images.unsplash.com/photo-1552664730-d307ca884978?w=700&q=80','วิทยากร','Trainer','https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300&q=80')">
+          <div class="course-cover"><img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=700&q=80" alt="" loading="lazy"><span class="course-badge badge-work">WORK</span></div>
+          <div class="course-body"><div class="course-cat">เก่งงาน</div><div class="course-name">Problem Solving &amp; Decision Making</div><div class="course-trainer-row"><div class="trainer-av"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300&q=80" alt=""></div><div class="trainer-nm">วิทยากร</div></div><div class="course-desc">กระบวนการแก้ปัญหาและตัดสินใจอย่างเป็นระบบ พร้อม Workshop</div><div class="course-footer"><span class="course-dur">⏱ 2 วัน</span><span class="course-link">ดูรายละเอียด →</span></div></div>
+        </div>
+
+        <div class="course-card" data-cat="work" onclick="openCourse('Productivity &amp; High Performance','WORK','https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=700&q=80','วิทยากร','Trainer','https://images.unsplash.com/photo-1580489944761-15a19d654956?w=300&q=80')">
+          <div class="course-cover"><img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=700&q=80" alt="" loading="lazy"><span class="course-badge badge-work">WORK</span></div>
+          <div class="course-body"><div class="course-cat">เก่งงาน</div><div class="course-name">Productivity &amp; High Performance</div><div class="course-trainer-row"><div class="trainer-av"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=300&q=80" alt=""></div><div class="trainer-nm">วิทยากร</div></div><div class="course-desc">สร้างวัฒนธรรมการทำงาน High Performance ให้ทุกระดับ</div><div class="course-footer"><span class="course-dur">⏱ 1 วัน</span><span class="course-link">ดูรายละเอียด →</span></div></div>
+        </div>
+
+        <div class="course-card" data-cat="work" onclick="openCourse('การวางแผนเชิงกลยุทธ์และตั้งเป้าหมาย','WORK','https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=700&q=80','ดร.จอมพล','Senior Consultant','https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=80')">
+          <div class="course-cover"><img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=700&q=80" alt="" loading="lazy"><span class="course-badge badge-work">WORK</span></div>
+          <div class="course-body"><div class="course-cat">เก่งงาน</div><div class="course-name">การวางแผนเชิงกลยุทธ์และตั้งเป้าหมาย</div><div class="course-trainer-row"><div class="trainer-av"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=80" alt=""></div><div class="trainer-nm">ดร.จอมพล</div></div><div class="course-desc">เครื่องมือการวางแผนระยะยาว ตั้งเป้าหมาย OKR / KPI ที่วัดผลได้จริง</div><div class="course-footer"><span class="course-dur">⏱ 2 วัน</span><span class="course-link">ดูรายละเอียด →</span></div></div>
+        </div>
+
+        <div class="course-card" data-cat="people" onclick="openCourse('ภาวะผู้นำ (Leadership)','PEOPLE','https://images.unsplash.com/photo-1551836022-deb4988cc6c0?w=700&q=80','อาจารย์จอมพล','Senior Trainer','https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=80')">
+          <div class="course-cover"><img src="https://images.unsplash.com/photo-1551836022-deb4988cc6c0?w=700&q=80" alt="" loading="lazy"><span class="course-badge badge-people">PEOPLE</span></div>
+          <div class="course-body"><div class="course-cat">เก่งคน</div><div class="course-name">ภาวะผู้นำ (Leadership)</div><div class="course-trainer-row"><div class="trainer-av"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=80" alt=""></div><div class="trainer-nm">อาจารย์จอมพล</div></div><div class="course-desc">พัฒนาทักษะการนำทีม สร้างแรงบันดาลใจ สื่อสารอย่างมีประสิทธิภาพ</div><div class="course-footer"><span class="course-dur">⏱ 2 วัน</span><span class="course-link">ดูรายละเอียด →</span></div></div>
+        </div>
+
+        <div class="course-card" data-cat="people" onclick="openCourse('การสื่อสาร (Communication)','PEOPLE','https://images.unsplash.com/photo-1573497620053-ea5300f94f21?w=700&q=80','ดร.จอมพล','Senior Consultant','https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=80')">
+          <div class="course-cover"><img src="https://images.unsplash.com/photo-1573497620053-ea5300f94f21?w=700&q=80" alt="" loading="lazy"><span class="course-badge badge-people">PEOPLE</span></div>
+          <div class="course-body"><div class="course-cat">เก่งคน</div><div class="course-name">การสื่อสาร (Communication)</div><div class="course-trainer-row"><div class="trainer-av"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=80" alt=""></div><div class="trainer-nm">ดร.จอมพล</div></div><div class="course-desc">ทักษะการสื่อสารในทุกสถานการณ์ ทั้งภายในและภายนอกองค์กร</div><div class="course-footer"><span class="course-dur">⏱ 1 วัน</span><span class="course-link">ดูรายละเอียด →</span></div></div>
+        </div>
+
+        <div class="course-card" data-cat="people" onclick="openCourse('Coaching &amp; Mentoring','PEOPLE','https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=700&q=80','วิทยากร','Trainer','https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300&q=80')">
+          <div class="course-cover"><img src="https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=700&q=80" alt="" loading="lazy"><span class="course-badge badge-people">PEOPLE</span></div>
+          <div class="course-body"><div class="course-cat">เก่งคน</div><div class="course-name">Coaching &amp; Mentoring</div><div class="course-trainer-row"><div class="trainer-av"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300&q=80" alt=""></div><div class="trainer-nm">วิทยากร</div></div><div class="course-desc">เทคนิคการโค้ชและพัฒนาศักยภาพผู้อื่นอย่างเป็นระบบ</div><div class="course-footer"><span class="course-dur">⏱ 2 วัน</span><span class="course-link">ดูรายละเอียด →</span></div></div>
+        </div>
+
+        <div class="course-card" data-cat="people" onclick="openCourse('Team Building &amp; Collaboration','PEOPLE','https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=700&q=80','วิทยากร','Trainer','https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=300&q=80')">
+          <div class="course-cover"><img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=700&q=80" alt="" loading="lazy"><span class="course-badge badge-people">PEOPLE</span></div>
+          <div class="course-body"><div class="course-cat">เก่งคน</div><div class="course-name">Team Building &amp; Collaboration</div><div class="course-trainer-row"><div class="trainer-av"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=300&q=80" alt=""></div><div class="trainer-nm">วิทยากร</div></div><div class="course-desc">สร้างความสัมพันธ์และความร่วมมือในทีมอย่างมีประสิทธิภาพ</div><div class="course-footer"><span class="course-dur">⏱ 1–2 วัน</span><span class="course-link">ดูรายละเอียด →</span></div></div>
+        </div>
+
+        <div class="course-card" data-cat="people" onclick="openCourse('Emotional Intelligence (EQ)','PEOPLE','https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=700&q=80','วิทยากร','Trainer','https://images.unsplash.com/photo-1580489944761-15a19d654956?w=300&q=80')">
+          <div class="course-cover"><img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=700&q=80" alt="" loading="lazy"><span class="course-badge badge-people">PEOPLE</span></div>
+          <div class="course-body"><div class="course-cat">เก่งคน</div><div class="course-name">Emotional Intelligence (EQ)</div><div class="course-trainer-row"><div class="trainer-av"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=300&q=80" alt=""></div><div class="trainer-nm">วิทยากร</div></div><div class="course-desc">พัฒนาความฉลาดทางอารมณ์เพื่อสร้างความสัมพันธ์และผลลัพธ์ที่ดีกว่า</div><div class="course-footer"><span class="course-dur">⏱ 1 วัน</span><span class="course-link">ดูรายละเอียด →</span></div></div>
+        </div>
+
+        <div class="course-card" data-cat="people" onclick="openCourse('การบริหารความขัดแย้ง','PEOPLE','https://images.unsplash.com/photo-1560439514-4e9645039924?w=700&q=80','วิทยากร','Trainer','https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300&q=80')">
+          <div class="course-cover"><img src="https://images.unsplash.com/photo-1560439514-4e9645039924?w=700&q=80" alt="" loading="lazy"><span class="course-badge badge-people">PEOPLE</span></div>
+          <div class="course-body"><div class="course-cat">เก่งคน</div><div class="course-name">การบริหารความขัดแย้ง</div><div class="course-trainer-row"><div class="trainer-av"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300&q=80" alt=""></div><div class="trainer-nm">วิทยากร</div></div><div class="course-desc">จัดการปัญหาและความขัดแย้งในองค์กรอย่างสร้างสรรค์</div><div class="course-footer"><span class="course-dur">⏱ 1 วัน</span><span class="course-link">ดูรายละเอียด →</span></div></div>
+        </div>
+
+        <div class="course-card" data-cat="thinking" onclick="openCourse('ทัศนคติ &amp; Mindset','THINKING','https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=700&q=80','อาจารย์จอมพล','Senior Trainer','https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=80')">
+          <div class="course-cover"><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=700&q=80" alt="" loading="lazy"><span class="course-badge badge-thinking">THINKING</span></div>
+          <div class="course-body"><div class="course-cat">เก่งคิด</div><div class="course-name">ทัศนคติ &amp; Mindset</div><div class="course-trainer-row"><div class="trainer-av"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=80" alt=""></div><div class="trainer-nm">อาจารย์จอมพล</div></div><div class="course-desc">ปลูกฝัง Growth Mindset และทัศนคติเชิงบวกเพื่อความสำเร็จ</div><div class="course-footer"><span class="course-dur">⏱ 1 วัน</span><span class="course-link">ดูรายละเอียด →</span></div></div>
+        </div>
+
+        <div class="course-card" data-cat="thinking" onclick="openCourse('Critical Thinking','THINKING','https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=700&q=80','ดร.จอมพล','Senior Consultant','https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=80')">
+          <div class="course-cover"><img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=700&q=80" alt="" loading="lazy"><span class="course-badge badge-thinking">THINKING</span></div>
+          <div class="course-body"><div class="course-cat">เก่งคิด</div><div class="course-name">Critical Thinking</div><div class="course-trainer-row"><div class="trainer-av"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=80" alt=""></div><div class="trainer-nm">ดร.จอมพล</div></div><div class="course-desc">ฝึกการคิดเชิงวิพากษ์และการตัดสินใจอย่างมีเหตุผลและเป็นระบบ</div><div class="course-footer"><span class="course-dur">⏱ 2 วัน</span><span class="course-link">ดูรายละเอียด →</span></div></div>
+        </div>
+
+        <div class="course-card" data-cat="thinking" onclick="openCourse('Creative Thinking','THINKING','https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?w=700&q=80','วิทยากร','Trainer','https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=300&q=80')">
+          <div class="course-cover"><img src="https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?w=700&q=80" alt="" loading="lazy"><span class="course-badge badge-thinking">THINKING</span></div>
+          <div class="course-body"><div class="course-cat">เก่งคิด</div><div class="course-name">Creative Thinking</div><div class="course-trainer-row"><div class="trainer-av"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=300&q=80" alt=""></div><div class="trainer-nm">วิทยากร</div></div><div class="course-desc">ปลดล็อคความคิดสร้างสรรค์เพื่อสร้างนวัตกรรมและโซลูชันใหม่ๆ</div><div class="course-footer"><span class="course-dur">⏱ 1 วัน</span><span class="course-link">ดูรายละเอียด →</span></div></div>
+        </div>
+
+        <div class="course-card" data-cat="thinking" onclick="openCourse('Design Thinking','THINKING','https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=700&q=80','วิทยากร','Trainer','https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300&q=80')">
+          <div class="course-cover"><img src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=700&q=80" alt="" loading="lazy"><span class="course-badge badge-thinking">THINKING</span></div>
+          <div class="course-body"><div class="course-cat">เก่งคิด</div><div class="course-name">Design Thinking</div><div class="course-trainer-row"><div class="trainer-av"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300&q=80" alt=""></div><div class="trainer-nm">วิทยากร</div></div><div class="course-desc">กระบวนการคิดเชิงออกแบบเพื่อแก้ปัญหาองค์กรอย่างยั่งยืน</div><div class="course-footer"><span class="course-dur">⏱ 2 วัน</span><span class="course-link">ดูรายละเอียด →</span></div></div>
+        </div>
+
+        <div class="course-card" data-cat="thinking" onclick="openCourse('Strategic Thinking','THINKING','https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=700&q=80','ดร.จอมพล','Senior Consultant','https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=80')">
+          <div class="course-cover"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=700&q=80" alt="" loading="lazy"><span class="course-badge badge-thinking">THINKING</span></div>
+          <div class="course-body"><div class="course-cat">เก่งคิด</div><div class="course-name">Strategic Thinking</div><div class="course-trainer-row"><div class="trainer-av"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=80" alt=""></div><div class="trainer-nm">ดร.จอมพล</div></div><div class="course-desc">วิเคราะห์และวางแผนเชิงกลยุทธ์ระยะยาวขององค์กรด้วยเครื่องมือระดับโลก</div><div class="course-footer"><span class="course-dur">⏱ 2 วัน</span><span class="course-link">ดูรายละเอียด →</span></div></div>
+        </div>
+
+        <div class="course-card" data-cat="thinking" onclick="openCourse('Systems Thinking','THINKING','https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=700&q=80','วิทยากร','Trainer','https://images.unsplash.com/photo-1580489944761-15a19d654956?w=300&q=80')">
+          <div class="course-cover"><img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=700&q=80" alt="" loading="lazy"><span class="course-badge badge-thinking">THINKING</span></div>
+          <div class="course-body"><div class="course-cat">เก่งคิด</div><div class="course-name">Systems Thinking</div><div class="course-trainer-row"><div class="trainer-av"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=300&q=80" alt=""></div><div class="trainer-nm">วิทยากร</div></div><div class="course-desc">มองภาพรวมและความสัมพันธ์ของระบบอย่างเป็นองค์รวม</div><div class="course-footer"><span class="course-dur">⏱ 1 วัน</span><span class="course-link">ดูรายละเอียด →</span></div></div>
+        </div>
+
+      </div>
+      <div id="noResult" class="no-result" style="display:none;">
+        <div style="font-size:40px;margin-bottom:12px;">🔍</div>
+        <div style="font-size:16px;font-weight:700;">ไม่พบหลักสูตรที่ตรงกัน</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-strip">
+    <h2>ต้องการหลักสูตร<em>เฉพาะองค์กร?</em></h2>
+    <p>เราออกแบบ Tailor-made Training Program ที่ตอบโจทย์ปัญหาเฉพาะขององค์กรคุณโดยตรง</p>
+    <div class="cta-actions">
+      <button class="btn btn-primary" style="font-size:14px;padding:13px 32px;" onclick="goTo('contact')">ปรึกษาฟรี ไม่มีค่าใช้จ่าย →</button>
+      <button class="btn-white" onclick="goTo('trainers')">ดูทำเนียบวิทยากร</button>
+    </div>
+  </div>
+</div><!-- /page-courses -->
+
+<!-- ══════════════════════════════════════════════════
+     PAGE: TRAINERS
+══════════════════════════════════════════════════ -->
+<div id="page-trainers" class="page">
+  <div class="page-hero">
+    <div class="breadcrumb"><span onclick="goTo('home')">หน้าแรก</span> / ทำเนียบวิทยากร</div>
+    <h1>Our Trainer <em>&amp; Consultant</em></h1>
+    <p>วิทยากรและที่ปรึกษาผู้เชี่ยวชาญที่มีประสบการณ์จริงจากหลากหลายอุตสาหกรรม</p>
+  </div>
+  <section class="section">
+    <div class="inner">
+      <div class="sec-header">
+        <span class="sec-label">Meet Our Experts</span>
+        <h2 class="sec-title">ทำเนียบ<em>วิทยากร</em></h2>
+      </div>
+      <div class="trainers-grid-full">
+        <div class="trainer-profile">
+          <div class="tp-photo"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&q=80" alt=""><div class="tp-photo-overlay"><span class="spec-tag">Leadership</span><span class="spec-tag">Communication</span><span class="spec-tag">Service</span></div></div>
+          <div class="tp-info"><div class="tp-name">อาจารย์จอมพล / ดร.จอมพล</div><div class="tp-role">Senior Trainer &amp; Consultant</div><div class="tp-bio">ผู้เชี่ยวชาญด้านการพัฒนาภาวะผู้นำ การสื่อสาร และการบริการ ประสบการณ์มากกว่า XX ปีในการฝึกอบรมองค์กรชั้นนำกว่า 100 แห่ง ทั้งภาคการเงิน พลังงาน และ FMCG</div><div class="tp-courses-lbl">หลักสูตรที่เชี่ยวชาญ</div><div class="tp-chips"><span class="chip" onclick="goTo('courses')">Service Dialogue</span><span class="chip" onclick="goTo('courses')">ภาวะผู้นำ</span><span class="chip red" onclick="goTo('courses')">Mindset</span><span class="chip" onclick="goTo('courses')">Communication</span></div><div class="tp-actions"><div class="t-soc">f</div><div class="t-soc">in</div><div class="t-soc">✉</div><button class="t-contact-btn" onclick="goTo('contact')">ติดต่อวิทยากร →</button></div></div>
+        </div>
+        <div class="trainer-profile">
+          <div class="tp-photo"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=500&q=80" alt=""><div class="tp-photo-overlay"><span class="spec-tag">Mindset</span><span class="spec-tag">Thinking</span><span class="spec-tag">EQ</span></div></div>
+          <div class="tp-info"><div class="tp-name">วิทยากร ท่านที่ 2</div><div class="tp-role">Consultant / Senior Trainer</div><div class="tp-bio">ผู้เชี่ยวชาญด้าน Mindset Transformation และ Emotional Intelligence มีประสบการณ์การโค้ชผู้บริหารระดับสูงและการออกแบบ Learning Journey สำหรับองค์กร</div><div class="tp-courses-lbl">หลักสูตรที่เชี่ยวชาญ</div><div class="tp-chips"><span class="chip red" onclick="goTo('courses')">Mindset</span><span class="chip red" onclick="goTo('courses')">Critical Thinking</span><span class="chip" onclick="goTo('courses')">EQ</span><span class="chip" onclick="goTo('courses')">Coaching</span></div><div class="tp-actions"><div class="t-soc">f</div><div class="t-soc">in</div><div class="t-soc">✉</div><button class="t-contact-btn" onclick="goTo('contact')">ติดต่อวิทยากร →</button></div></div>
+        </div>
+        <div class="trainer-profile">
+          <div class="tp-photo"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=500&q=80" alt=""><div class="tp-photo-overlay"><span class="spec-tag">Team Building</span><span class="spec-tag">Coaching</span></div></div>
+          <div class="tp-info"><div class="tp-name">วิทยากร ท่านที่ 3</div><div class="tp-role">Senior Trainer</div><div class="tp-bio">ผู้เชี่ยวชาญด้าน Team Dynamics และ Organizational Development มีประสบการณ์การออกแบบ Workshop สำหรับทีมหลายร้อยคน ด้วย Experiential Learning ที่เข้มข้น</div><div class="tp-courses-lbl">หลักสูตรที่เชี่ยวชาญ</div><div class="tp-chips"><span class="chip" onclick="goTo('courses')">Team Building</span><span class="chip" onclick="goTo('courses')">Coaching &amp; Mentoring</span><span class="chip" onclick="goTo('courses')">Conflict Management</span></div><div class="tp-actions"><div class="t-soc">f</div><div class="t-soc">in</div><div class="t-soc">✉</div><button class="t-contact-btn" onclick="goTo('contact')">ติดต่อวิทยากร →</button></div></div>
+        </div>
+        <div class="trainer-profile">
+          <div class="tp-photo"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=500&q=80" alt=""><div class="tp-photo-overlay"><span class="spec-tag">Strategy</span><span class="spec-tag">Design Thinking</span></div></div>
+          <div class="tp-info"><div class="tp-name">วิทยากร ท่านที่ 4</div><div class="tp-role">Consultant</div><div class="tp-bio">ที่ปรึกษาด้าน Strategic Planning และ Innovation Management ประสบการณ์ทำงานกับองค์กรขนาดใหญ่ทั้งในไทยและต่างประเทศในการออกแบบ Transformation Roadmap</div><div class="tp-courses-lbl">หลักสูตรที่เชี่ยวชาญ</div><div class="tp-chips"><span class="chip red" onclick="goTo('courses')">Strategic Thinking</span><span class="chip red" onclick="goTo('courses')">Design Thinking</span><span class="chip red" onclick="goTo('courses')">Systems Thinking</span></div><div class="tp-actions"><div class="t-soc">f</div><div class="t-soc">in</div><div class="t-soc">✉</div><button class="t-contact-btn" onclick="goTo('contact')">ติดต่อวิทยากร →</button></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="cta-strip">
+    <h2>มองหา<em>วิทยากรเฉพาะทาง?</em></h2>
+    <p>เราสามารถจับคู่วิทยากรที่เหมาะสมที่สุดกับความต้องการขององค์กรคุณ</p>
+    <div class="cta-actions"><button class="btn btn-primary" style="font-size:14px;padding:13px 32px;" onclick="goTo('contact')">ปรึกษาฟรี →</button></div>
+  </div>
+</div><!-- /page-trainers -->
+
+<!-- ══════════════════════════════════════════════════
+     PAGE: BLOG
+══════════════════════════════════════════════════ -->
+<div id="page-blog" class="page">
+  <div class="page-hero">
+    <div class="breadcrumb"><span onclick="goTo('home')">หน้าแรก</span> / บทความและข่าวสาร</div>
+    <h1>Insights <em>&amp; Blog</em></h1>
+    <p>ความรู้เชิงวิชาการ อัปเดตกิจกรรม และเทรนด์การพัฒนาบุคลากร</p>
+  </div>
+  <div class="share-bar">
+    <span>แชร์ไปยัง:</span>
+    <button class="share-btn share-line" onclick="shareTo('line')">💬 Line</button>
+    <button class="share-btn share-fb-btn" onclick="shareTo('facebook')">f Facebook</button>
+    <button class="share-btn share-copy" onclick="copyLink()">🔗 คัดลอกลิงก์</button>
+  </div>
+  <div class="blog-wrap">
+    <div>
+      <div class="featured-post">
+        <div class="feat-img"><img src="https://images.unsplash.com/photo-1556761175-4b46a572b786?w=1000&q=80" alt="" loading="lazy"><span class="feat-badge-tag">📌 บทความแนะนำ</span></div>
+        <div class="feat-body">
+          <span class="feat-cat-tag">เก่งงาน · Service</span>
+          <div class="feat-title">5 เทคนิค Service Dialogue ที่ทีมบริการต้องรู้ เพื่อสร้างประสบการณ์ลูกค้าที่ยอดเยี่ยม</div>
+          <div class="feat-excerpt">การสื่อสารในงานบริการที่ดีไม่ใช่แค่พูดให้ไพเราะ แต่คือการเข้าใจลูกค้าอย่างแท้จริง รู้จักอ่านอารมณ์ และตอบสนองได้อย่างตรงจุด บทความนี้รวบรวม 5 เทคนิคสำคัญที่วิทยากรผู้เชี่ยวชาญแนะนำ...</div>
+          <div class="feat-meta">
+            <div class="feat-author"><div class="feat-author-img"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt=""></div><span class="feat-author-nm">อาจารย์จอมพล</span></div>
+            <span class="feat-date">📅 มีนาคม 2026</span>
+            <span class="feat-read">อ่านต่อ →</span>
+          </div>
+        </div>
+      </div>
+      <div class="posts-grid">
+        <div class="post-card"><div class="post-img"><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&q=80" alt="" loading="lazy"></div><div class="post-body"><div class="post-cat-tag">เก่งคิด · Mindset</div><div class="post-title">Growth Mindset คืออะไร ทำไมองค์กรต้องสนใจในปี 2026</div><div class="post-excerpt">Mindset ของพนักงานส่งผลโดยตรงต่อประสิทธิภาพและวัฒนธรรมองค์กร...</div><div class="post-foot"><span>📅 กุมภาพันธ์ 2026</span><span class="post-read">อ่านต่อ →</span></div></div></div>
+        <div class="post-card"><div class="post-img"><img src="https://images.unsplash.com/photo-1551836022-deb4988cc6c0?w=600&q=80" alt="" loading="lazy"></div><div class="post-body"><div class="post-cat-tag">เก่งคน · Leadership</div><div class="post-title">Leadership ในยุค Digital ผู้นำต้องปรับตัวอย่างไรให้ทีมยังเชื่อมั่น</div><div class="post-excerpt">การนำทีมในยุคดิจิทัลต้องการทักษะใหม่ที่แตกต่างจากเดิม...</div><div class="post-foot"><span>📅 มกราคม 2026</span><span class="post-read">อ่านต่อ →</span></div></div></div>
+        <div class="post-card"><div class="post-img"><img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=600&q=80" alt="" loading="lazy"></div><div class="post-body"><div class="post-cat-tag">เก่งงาน · Skills</div><div class="post-title">เทคนิค Storytelling สำหรับการนำเสนองานที่น่าจดจำ</div><div class="post-excerpt">การพรีเซนต์งานที่ดีต้องมีมากกว่าสไลด์สวย เรียนรู้ 3 โครงสร้างที่ผู้นำระดับโลกใช้...</div><div class="post-foot"><span>📅 ธันวาคม 2025</span><span class="post-read">อ่านต่อ →</span></div></div></div>
+        <div class="post-card"><div class="post-img"><img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=600&q=80" alt="" loading="lazy"></div><div class="post-body"><div class="post-cat-tag">เก่งคน · Team</div><div class="post-title">สร้างทีมที่แข็งแกร่งด้วย 4 หลักการ Team Building ที่พิสูจน์แล้ว</div><div class="post-excerpt">ทีมที่ดีไม่ได้เกิดขึ้นเองตามธรรมชาติ ต้องอาศัยกระบวนการที่ถูกต้อง...</div><div class="post-foot"><span>📅 พฤศจิกายน 2025</span><span class="post-read">อ่านต่อ →</span></div></div></div>
+        <div class="post-card"><div class="post-img"><img src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=600&q=80" alt="" loading="lazy"></div><div class="post-body"><div class="post-cat-tag">เก่งคิด · Thinking</div><div class="post-title">Design Thinking คืออะไร และทำไมบริษัทชั้นนำถึงนำไปใช้</div><div class="post-excerpt">กระบวนการ 5 ขั้นตอนที่ช่วยให้ทีมของคุณแก้ปัญหาได้อย่างสร้างสรรค์และยั่งยืน...</div><div class="post-foot"><span>📅 ตุลาคม 2025</span><span class="post-read">อ่านต่อ →</span></div></div></div>
+        <div class="post-card"><div class="post-img"><img src="https://images.unsplash.com/photo-1560439514-4e9645039924?w=600&q=80" alt="" loading="lazy"></div><div class="post-body"><div class="post-cat-tag">เก่งคน · Communication</div><div class="post-title">รับมือ Conflict ในทีมงานอย่างมืออาชีพโดยไม่เสียความสัมพันธ์</div><div class="post-excerpt">ความขัดแย้งในทีมไม่ใช่เรื่องเลวร้ายเสมอไป ถ้ารู้วิธีจัดการ...</div><div class="post-foot"><span>📅 กันยายน 2025</span><span class="post-read">อ่านต่อ →</span></div></div></div>
+      </div>
+      <button class="load-more-btn">โหลดบทความเพิ่มเติม</button>
+    </div>
+    <aside>
+      <div class="cta-widget"><h3>สนใจ<em>หลักสูตร?</em></h3><p>ปรึกษาทีมงาน More Training เพื่อออกแบบหลักสูตรที่เหมาะกับองค์กรคุณ</p><button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="goTo('contact')">ปรึกษาฟรี →</button></div>
+      <div class="sidebar-widget"><div class="widget-title">หมวดหมู่</div><ul class="cat-list"><li><span class="cat-nm">เก่งงาน (Work)</span><span class="cat-cnt">8</span></li><li><span class="cat-nm">เก่งคน (People)</span><span class="cat-cnt">6</span></li><li><span class="cat-nm">เก่งคิด (Thinking)</span><span class="cat-cnt">5</span></li><li><span class="cat-nm">Leadership</span><span class="cat-cnt">4</span></li><li><span class="cat-nm">Mindset</span><span class="cat-cnt">7</span></li><li><span class="cat-nm">Communication</span><span class="cat-cnt">3</span></li></ul></div>
+      <div class="sidebar-widget"><div class="widget-title">บทความยอดนิยม</div><div class="pop-post"><div class="pop-post-img"><img src="https://images.unsplash.com/photo-1556761175-4b46a572b786?w=200&q=80" alt=""></div><div><div class="pop-post-title">5 เทคนิค Service Dialogue ที่ต้องรู้</div><div class="pop-post-date">📅 มีนาคม 2026</div></div></div><div class="pop-post"><div class="pop-post-img"><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=200&q=80" alt=""></div><div><div class="pop-post-title">Growth Mindset คืออะไร ทำไมต้องสนใจ</div><div class="pop-post-date">📅 กุมภาพันธ์ 2026</div></div></div><div class="pop-post"><div class="pop-post-img"><img src="https://images.unsplash.com/photo-1551836022-deb4988cc6c0?w=200&q=80" alt=""></div><div><div class="pop-post-title">Leadership ในยุค Digital</div><div class="pop-post-date">📅 มกราคม 2026</div></div></div></div>
+      <div class="sidebar-widget"><div class="widget-title">แท็กยอดนิยม</div><div class="tag-cloud"><span class="tag-pill">Leadership</span><span class="tag-pill">Mindset</span><span class="tag-pill">EQ</span><span class="tag-pill">Communication</span><span class="tag-pill">Service</span><span class="tag-pill">Coaching</span><span class="tag-pill">Team Building</span><span class="tag-pill">Design Thinking</span></div></div>
+    </aside>
+  </div>
+</div><!-- /page-blog -->
+
+<!-- ══════════════════════════════════════════════════
+     PAGE: CONTACT
+══════════════════════════════════════════════════ -->
+<div id="page-contact" class="page">
+  <div class="page-hero">
+    <div class="breadcrumb"><span onclick="goTo('home')">หน้าแรก</span> / ติดต่อเรา</div>
+    <h1>ติดต่อ<em>เรา</em></h1>
+    <p>พร้อมให้คำปรึกษาฟรี ออกแบบหลักสูตรที่ตอบโจทย์องค์กรของคุณ</p>
+  </div>
+  <div class="quick-actions">
+    <div class="quick-inner">
+      <a href="tel:[เบอร์โทร]" class="quick-btn qb-phone">📞 โทรหาเรา</a>
+      <a href="https://line.me/R/ti/p/@moretraining" target="_blank" class="quick-btn qb-line">💬 Line OA</a>
+      <a href="https://facebook.com/moretraining" target="_blank" class="quick-btn qb-fb-btn">f Facebook</a>
+      <a href="mailto:[อีเมล]" class="quick-btn qb-email">✉️ อีเมลเรา</a>
+    </div>
+  </div>
+  <div class="contact-wrap">
+    <div class="form-card">
+      <div class="form-title">ส่งข้อความ<em>ถึงเรา</em></div>
+      <p class="form-sub">กรอกข้อมูลด้านล่าง ทีมงานจะติดต่อกลับภายใน 1 วันทำการ</p>
+      <div id="contactFormInner">
+        <div class="form-row">
+          <div><label>ชื่อ-นามสกุล <span class="req">*</span></label><input type="text" placeholder="กรอกชื่อ-นามสกุล"></div>
+          <div><label>ตำแหน่ง</label><input type="text" placeholder="เช่น HR Manager"></div>
+        </div>
+        <div class="form-row">
+          <div><label>บริษัท/องค์กร <span class="req">*</span></label><input type="text" placeholder="ชื่อบริษัท"></div>
+          <div><label>จำนวนพนักงาน</label><select><option value="">เลือกขนาดองค์กร</option><option>1-50 คน</option><option>51-200 คน</option><option>201-500 คน</option><option>500+ คน</option></select></div>
+        </div>
+        <div class="form-row">
+          <div><label>เบอร์โทรศัพท์ <span class="req">*</span></label><input type="tel" placeholder="0XX-XXX-XXXX"></div>
+          <div><label>อีเมล <span class="req">*</span></label><input type="email" placeholder="email@company.com"></div>
+        </div>
+        <div class="form-group">
+          <label>หมวดหลักสูตรที่สนใจ</label>
+          <div class="checkbox-group">
+            <label class="checkbox-item"><input type="checkbox"><span>🎯 เก่งงาน (Work)</span></label>
+            <label class="checkbox-item"><input type="checkbox"><span>👥 เก่งคน (People)</span></label>
+            <label class="checkbox-item"><input type="checkbox"><span>💡 เก่งคิด (Thinking)</span></label>
+            <label class="checkbox-item"><input type="checkbox"><span>🔧 ออกแบบหลักสูตรเฉพาะองค์กร (Tailor-made)</span></label>
+          </div>
+        </div>
+        <div class="form-group"><label>รายละเอียดเพิ่มเติม</label><textarea placeholder="ระบุความต้องการ เช่น จำนวนผู้เข้าร่วม หัวข้อที่สนใจ ช่วงเวลาที่ต้องการจัด..."></textarea></div>
+        <button class="submit-btn" onclick="submitForm()">ส่งข้อความ →</button>
+        <p class="form-note">ข้อมูลของคุณจะถูกเก็บรักษาเป็นความลับ และใช้เพื่อการติดต่อเท่านั้น</p>
+      </div>
+      <div class="success-msg" id="successMsg"><div class="check">✅</div><h3>ส่งข้อความสำเร็จ!</h3><p>ทีมงาน More Training ได้รับข้อความของคุณแล้ว<br>เราจะติดต่อกลับภายใน 1 วันทำการ</p></div>
+    </div>
+    <div class="info-panel">
+      <div class="info-title">ข้อมูล<em>ติดต่อ</em></div>
+      <p class="info-sub">ติดต่อเราได้ทุกช่องทางที่คุณสะดวก</p>
+      <a href="tel:[เบอร์โทร]" class="contact-item"><div class="ci-icon ci-blue">📞</div><div class="ci-text"><div class="ci-label">โทรศัพท์</div><div class="ci-value">[กรอกเบอร์โทรศัพท์]</div><div class="ci-hint">กดเพื่อโทร · จันทร์–ศุกร์ 9:00–18:00</div></div></a>
+      <a href="mailto:[อีเมล]" class="contact-item"><div class="ci-icon ci-red">✉️</div><div class="ci-text"><div class="ci-label">อีเมล</div><div class="ci-value">[กรอกอีเมล]</div><div class="ci-hint">ตอบกลับภายใน 1 วันทำการ</div></div></a>
+      <a href="https://line.me/R/ti/p/@moretraining" target="_blank" class="contact-item"><div class="ci-icon ci-green">💬</div><div class="ci-text"><div class="ci-label">Line OA</div><div class="ci-value">@moretraining</div><div class="ci-hint">แชทตอบเร็ว · สแกน QR หรือกดลิงก์</div></div></a>
+      <a href="https://facebook.com/moretraining" target="_blank" class="contact-item"><div class="ci-icon ci-fb-bg">f</div><div class="ci-text"><div class="ci-label">Facebook</div><div class="ci-value">More Training</div><div class="ci-hint">ติดตามข่าวสารและกิจกรรม</div></div></a>
+      <div class="contact-item" style="cursor:default;"><div class="ci-icon ci-blue">📍</div><div class="ci-text"><div class="ci-label">ที่อยู่</div><div class="ci-value" style="font-size:13px;line-height:1.6;">59/28 หมู่ที่ 5 ตำบลบางแก้ว อำเภอบางพลี<br>จ.สมุทรปราการ 10540</div></div></div>
+      <div class="map-wrap">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3876.5!2d100.71!3d13.61!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x311d5f9c8c456e9f%3A0xa0be41f87fef3e14!2z4LiI4Liy4LiH4LiC4Li14LiI!5e0!3m2!1sth!2sth!4v1" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+      </div>
+      <div class="social-connect">
+        <h4>ติดตามเราบน Social Media</h4>
+        <div class="social-btns-grid">
+          <a href="#" class="soc-big soc-line">💬 Line OA</a>
+          <a href="#" class="soc-big soc-fb">f Facebook</a>
+          <a href="#" class="soc-big soc-tiktok">🎵 TikTok</a>
+          <a href="#" class="soc-big soc-yt">▶ YouTube</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- /page-contact -->
+
+<!-- ══════════════════════════════════════════════════
+     SHARED FOOTER (shown on all pages)
+══════════════════════════════════════════════════ -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">More<em>++ Training</em></div>
+      <p class="footer-desc">บริษัทด้านการพัฒนาบุคลากรทุกระดับ ครอบคลุม 3 แกนหลัก คือ เก่งงาน เก่งคน เก่งคิด ด้วยบริการในรูปแบบการฝึกอบรม สัมมนา และการให้คำปรึกษาตามความต้องการของแต่ละองค์กร</p>
+      <div class="footer-addr">📍 59/28 หมู่ที่ 5 ตำบลบางแก้ว อำเภอบางพลี จ.สมุทรปราการ 10540</div>
+      <div class="footer-socials">
+        <a class="footer-soc" href="#">f</a>
+        <a class="footer-soc" href="#">T</a>
+        <a class="footer-soc" href="#">L</a>
+        <a class="footer-soc" href="#">▶</a>
+      </div>
+    </div>
+    <div>
+      <h4>เมนูหลัก</h4>
+      <ul class="footer-links">
+        <li><a onclick="goTo('courses')">หลักสูตรทั้งหมด</a></li>
+        <li><a onclick="goTo('trainers')">ทำเนียบวิทยากร</a></li>
+        <li><a onclick="goTo('blog')">บทความและข่าวสาร</a></li>
+        <li><a onclick="goTo('contact')">ติดต่อเรา</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>ติดต่อเรา</h4>
+      <div class="footer-ci"><span class="ic">📞</span><a href="tel:" style="color:rgba(255,255,255,.65);">[กรอกเบอร์โทร]</a></div>
+      <div class="footer-ci"><span class="ic">✉️</span><a href="mailto:" style="color:rgba(255,255,255,.65);">[กรอกอีเมล]</a></div>
+      <div class="footer-ci"><span class="ic">💬</span>Line OA: @moretraining</div>
+      <div class="footer-ci"><span class="ic">🎵</span>TikTok: @moretraining</div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 More Training Co., Ltd. All rights reserved.</span>
+    <span>Better Together</span>
+  </div>
+</footer>
+
+<!-- FLOATING CHAT -->
+<div class="float-chat">
+  <a href="https://line.me/R/ti/p/@moretraining" target="_blank" class="float-btn float-line" title="Line OA">💬</a>
+  <a href="https://m.me/moretraining" target="_blank" class="float-btn float-fb" title="Messenger">📲</a>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     COURSE POPUP
+══════════════════════════════════════════════════ -->
+<div class="overlay" id="courseOverlay" onclick="closeIfBg(event,'courseOverlay')">
+  <div class="popup-box">
+    <button class="popup-close" onclick="closeOverlay('courseOverlay')">✕</button>
+    <div class="popup-media">
+      <img id="p-cover" src="" alt="cover">
+      <div class="popup-media-overlay">
+        <div class="pmo-trainer">
+          <img id="p-trainer-img" src="" alt="trainer">
+          <div><div class="pmo-name" id="p-trainer-name"></div><div class="pmo-role" id="p-trainer-role"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="popup-body">
+      <div class="popup-cat" id="p-cat"></div>
+      <div class="popup-title" id="p-title"></div>
+      <div class="popup-sec">วัตถุประสงค์</div>
+      <ul class="popup-obj">
+        <li>พัฒนาทักษะและความสามารถในด้านที่เกี่ยวข้องอย่างเป็นระบบ</li>
+        <li>สร้างความเข้าใจในหลักการและแนวคิดที่สำคัญในเชิงปฏิบัติ</li>
+        <li>ฝึกปฏิบัติจริงผ่านกิจกรรมและ Workshop เข้มข้น</li>
+        <li>นำความรู้ไปประยุกต์ใช้ในการทำงานจริงได้ทันที</li>
+        <li>สร้างเครือข่ายและแบ่งปันประสบการณ์ระหว่างผู้เรียน</li>
+      </ul>
+      <div class="popup-sec">Course Outline</div>
+      <div class="popup-outline">
+        Module 1: แนวคิดและหลักการพื้นฐาน<br>
+        Module 2: เครื่องมือและเทคนิคที่สำคัญ<br>
+        Module 3: Workshop และการฝึกปฏิบัติ<br>
+        Module 4: Case Study จากองค์กรชั้นนำ<br>
+        Module 5: Action Plan และการนำไปใช้
+      </div>
+      <div class="popup-acts">
+        <button class="popup-share-btn" onclick="doShare()">📤 แชร์</button>
+        <button class="popup-enroll-btn" onclick="closeOverlay('courseOverlay');goTo('contact')">สอบถาม / สมัคร →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CLIENTS POPUP -->
+<div class="overlay" id="clientsOverlay" onclick="closeIfBg(event,'clientsOverlay')">
+  <div style="background:#fff;border-radius:18px;max-width:680px;width:100%;max-height:85vh;overflow-y:auto;padding:36px;position:relative;animation:popIn .25s ease;">
+    <button class="popup-close" onclick="closeOverlay('clientsOverlay')">✕</button>
+    <span class="sec-label" style="margin-bottom:10px;">Our Clients</span>
+    <h2 style="font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--blue);margin-bottom:6px;margin-top:8px;">ลูกค้า<em style="color:var(--red)"> จำแนกตามอุตสาหกรรม</em></h2>
+    <p style="font-size:13px;color:var(--gray);margin-bottom:22px;">10 หมวดอุตสาหกรรม</p>
+    <div class="ind-tabs" id="indTabs"></div>
+    <div class="ind-logos" id="indLogos"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════════════ -->
+<script>
+/* ── ROUTING ── */
+const pages = ['home','courses','trainers','blog','contact'];
+let currentPage = 'home';
+
+function goTo(page) {
+  if (!pages.includes(page)) return;
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  const navEl = document.getElementById('nav-'+page);
+  if (navEl) navEl.classList.add('active');
+  currentPage = page;
+  window.scrollTo({top:0, behavior:'smooth'});
+  // reset filter if going to courses
+  if (page === 'courses') {
+    currentFilter = 'all';
+    document.querySelectorAll('.ftab').forEach((b,i) => b.classList.toggle('active', i===0));
+    applyFilter();
+  }
+  // reset contact form
+  if (page === 'contact') {
+    document.getElementById('contactFormInner').style.display = 'block';
+    document.getElementById('successMsg').style.display = 'none';
+  }
+}
+
+/* ── COURSE FILTER ── */
+let currentFilter = 'all';
+function filterTab(tab, btn) {
+  currentFilter = tab;
+  document.querySelectorAll('.ftab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  applyFilter();
+}
+function applyFilter() {
+  const q = (document.getElementById('globalSearch')?.value || '').toLowerCase();
+  let visible = 0;
+  document.querySelectorAll('#coursesGrid .course-card').forEach(c => {
+    const catMatch = currentFilter === 'all' || c.dataset.cat === currentFilter;
+    const textMatch = !q || c.textContent.toLowerCase().includes(q);
+    const show = catMatch && textMatch;
+    c.style.display = show ? 'flex' : 'none';
+    if (show) visible++;
+  });
+  document.getElementById('noResult').style.display = visible === 0 ? 'block' : 'none';
+}
+
+/* ── COURSE POPUP ── */
+function openCourse(title, cat, coverUrl, trainerName, role, trainerUrl) {
+  document.getElementById('p-title').textContent = title;
+  document.getElementById('p-cat').textContent = cat;
+  document.getElementById('p-cover').src = coverUrl;
+  document.getElementById('p-trainer-name').textContent = trainerName;
+  document.getElementById('p-trainer-role').textContent = role;
+  document.getElementById('p-trainer-img').src = trainerUrl;
+  openOverlay('courseOverlay');
+}
+
+/* ── SHARE ── */
+function doShare() {
+  if (navigator.share) navigator.share({title:'More Training', url:location.href});
+  else { navigator.clipboard.writeText(location.href); alert('คัดลอกลิงก์แล้ว!'); }
+}
+function shareTo(platform) {
+  const url = encodeURIComponent(location.href);
+  if (platform === 'line') window.open(`https://social-plugins.line.me/lineit/share?url=${url}`,'_blank');
+  else window.open(`https://www.facebook.com/sharer/sharer.php?u=${url}`,'_blank');
+}
+function copyLink() { navigator.clipboard.writeText(location.href); alert('คัดลอกลิงก์แล้ว!'); }
+
+/* ── OVERLAY ── */
+function openOverlay(id) { document.getElementById(id).classList.add('open'); document.body.style.overflow='hidden'; }
+function closeOverlay(id) { document.getElementById(id).classList.remove('open'); document.body.style.overflow=''; }
+function closeIfBg(e, id) { if (e.target === e.currentTarget) closeOverlay(id); }
+
+/* ── CLIENTS POPUP ── */
+const industries = {
+  'Finance':    ['SCB Bank','Krung Thai','KBANK','TMBThanachart','Kiatnakin'],
+  'Logistics':  ['DHL','Kerry Express','Flash Express','J&T','Ninja Van'],
+  'Food & Bev': ['ThaiBev','CPF','Makro','CRG','S&P'],
+  'Retail':     ['Central','Big C','HomePro','Index Living','Tops'],
+  'Energy':     ['PTT','PTTEP','Bangchak','IRPC','Gulf Energy'],
+  'Telecom':    ['AIS','True Corp','DTAC','CAT Telecom','TOT'],
+  'Healthcare': ['BDMS','Bumrungrad','Bangkok Dusit','Vejthani','Samitivej'],
+  'Industry':   ['Siam Cement','TPI Polene','Indorama','Berli Jucker','WHA'],
+  'Property':   ['Land & Houses','Sansiri','Pruksa','Origin','CBRE'],
+  'Education':  ['MUIC','Mahidol Uni','Chulalongkorn','NIDA','UTCC']
+};
+let activeInd = 'Finance';
+function openClientsModal() {
+  const tabs = document.getElementById('indTabs');
+  tabs.innerHTML = '';
+  Object.keys(industries).forEach(ind => {
+    const b = document.createElement('button');
+    b.className = 'ind-tab' + (ind === activeInd ? ' active' : '');
+    b.textContent = ind;
+    b.onclick = () => { activeInd = ind; renderInd(); document.querySelectorAll('.ind-tab').forEach((x,i) => x.classList.toggle('active', Object.keys(industries)[i] === activeInd)); };
+    tabs.appendChild(b);
+  });
+  renderInd();
+  openOverlay('clientsOverlay');
+}
+function renderInd() {
+  document.getElementById('indLogos').innerHTML = industries[activeInd].map(l => `<div class="ind-logo-item">${l}</div>`).join('');
+}
+
+/* ── CONTACT FORM ── */
+function submitForm() {
+  document.getElementById('contactFormInner').style.display = 'none';
+  document.getElementById('successMsg').style.display = 'block';
+}
+
+/* ── SCROLL REVEAL ── */
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.style.opacity = '1'; e.target.style.transform = 'translateY(0)'; }
+  });
+}, { threshold: 0.08 });
+
+function setupReveal() {
+  document.querySelectorAll('.why-card,.course-card,.trainer-card-sm,.trainer-profile,.review-card,.news-card,.popular-card,.post-card,.featured-post').forEach(el => {
+    if (!el.dataset.revealed) {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(22px)';
+      el.style.transition = 'opacity .48s ease, transform .48s ease';
+      el.dataset.revealed = '1';
+      revealObs.observe(el);
+    }
+  });
+}
+setupReveal();
+
+/* ── KEYBOARD ESC ── */
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    closeOverlay('courseOverlay');
+    closeOverlay('clientsOverlay');
+  }
+});
+</script>
+</body>
+</html>
