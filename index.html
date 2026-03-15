@@ -93,9 +93,15 @@ nav{position:sticky;top:0;z-index:900;background:#fff;border-bottom:2px solid va
 /* ═══════════════════════════════════════════
    HOME — HERO
 ═══════════════════════════════════════════ */
-.hero{background:linear-gradient(135deg,var(--blue) 0%,#001f5c 100%);color:#fff;padding:80px 48px 90px;position:relative;overflow:hidden;}
-.hero::before{content:'';position:absolute;right:-100px;top:-100px;width:600px;height:600px;background:radial-gradient(circle,rgba(255,255,255,.06) 0%,transparent 70%);border-radius:50%;}
-.hero-inner{max-width:1140px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative;z-index:1;}
+.hero{color:#fff;padding:80px 48px 90px;position:relative;overflow:hidden;background:var(--blue);}
+/* bg photo layer */
+.hero-bg{position:absolute;inset:0;z-index:0;}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center;opacity:.45;}
+/* blue gradient overlay */
+.hero::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(135deg,rgba(0,48,135,.88) 0%,rgba(0,20,80,.82) 55%,rgba(0,48,135,.65) 100%);}
+/* subtle radial glow */
+.hero::after{content:'';position:absolute;right:-60px;top:-60px;width:500px;height:500px;background:radial-gradient(circle,rgba(255,255,255,.06) 0%,transparent 68%);border-radius:50%;z-index:1;pointer-events:none;}
+.hero-inner{max-width:1140px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative;z-index:2;}
 .hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:100px;padding:6px 16px;font-size:12px;font-weight:600;letter-spacing:1px;margin-bottom:20px;}
 .hero-badge-dot{width:8px;height:8px;background:var(--red);border-radius:50%;animation:pulse 2s infinite;}
 .hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(44px,5.5vw,68px);line-height:1.05;letter-spacing:1px;margin-bottom:18px;}
@@ -108,6 +114,7 @@ nav{position:sticky;top:0;z-index:900;background:#fff;border-bottom:2px solid va
 .pillar-icon{width:44px;height:44px;border-radius:10px;background:var(--red);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
 .pillar-card h3{font-size:15px;font-weight:700;margin-bottom:4px;}
 .pillar-card p{font-size:12px;color:rgba(255,255,255,.68);line-height:1.6;}
+ 
 
 /* ═══════════════════════════════════════════
    STATS BAR
@@ -128,6 +135,61 @@ nav{position:sticky;top:0;z-index:900;background:#fff;border-bottom:2px solid va
 .why-icon{width:60px;height:60px;border-radius:16px;background:var(--blue-light);display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 18px;}
 .why-card h3{font-size:15px;font-weight:700;color:var(--blue);margin-bottom:8px;}
 .why-card p{font-size:13px;color:var(--gray-dark);line-height:1.7;}
+
+/* ═══════════════════════════════════════════
+   HOME — หลักสูตรของเรา (3-tab section)
+═══════════════════════════════════════════ */
+.home-courses-section{background:#1a1a1a;padding:0!important;}
+.hc-wrapper{background:#1a1a1a;padding:72px 48px;}
+.hc-wrapper .sec-title{color:#fff;}
+.hc-wrapper .sec-sub{color:rgba(255,255,255,.6);}
+.hc-wrapper .sec-label{background:rgba(255,255,255,.12);color:rgba(255,255,255,.8);}
+.hc-tabs{display:flex;justify-content:center;gap:0;margin-bottom:36px;background:rgba(255,255,255,.1);border-radius:100px;padding:5px;width:fit-content;margin-left:auto;margin-right:auto;}
+.hc-tab{padding:10px 32px;border-radius:100px;border:none;background:none;color:rgba(255,255,255,.55);font-family:'Noto Sans Thai',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:all .25s;letter-spacing:.3px;}
+.hc-tab.active{background:#fff;color:var(--blue);box-shadow:0 2px 12px rgba(0,0,0,.15);}
+/* course grid inside */
+.hc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:rgba(255,255,255,.06);border-radius:12px;overflow:hidden;margin-bottom:28px;}
+.hc-card{background:rgba(255,255,255,.05);padding:28px;cursor:pointer;transition:background .2s;position:relative;border-bottom:1px solid rgba(255,255,255,.06);}
+.hc-card:hover{background:rgba(255,255,255,.1);}
+.hc-card-num{font-size:11px;font-weight:800;letter-spacing:2px;color:var(--red);text-transform:uppercase;margin-bottom:10px;}
+.hc-card-name{font-size:17px;font-weight:700;color:#fff;margin-bottom:8px;line-height:1.35;}
+.hc-card-desc{font-size:13px;color:rgba(255,255,255,.55);line-height:1.6;}
+.hc-card-arrow{position:absolute;top:50%;right:20px;transform:translateY(-50%);color:rgba(255,255,255,.2);font-size:20px;transition:all .2s;}
+.hc-card:hover .hc-card-arrow{color:var(--red);transform:translateY(-50%) translateX(3px);}
+.hc-tab-panel{display:none;}
+.hc-tab-panel.active{display:block;animation:fadeUp .3s ease;}
+.hc-more-btn{display:block;margin:0 auto;padding:12px 40px;border-radius:10px;border:2px solid rgba(255,255,255,.25);background:transparent;color:#fff;font-family:'Noto Sans Thai',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:all .2s;}
+.hc-more-btn:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.5);}
+.courses-tabs{display:flex;justify-content:center;gap:8px;margin-bottom:40px;flex-wrap:wrap;}
+.ctab{padding:10px 28px;border-radius:100px;border:2px solid var(--border);background:#fff;color:var(--gray-dark);font-family:'Noto Sans Thai',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;}
+.ctab.active,.ctab:hover{background:var(--blue);color:#fff;border-color:var(--blue);}
+.ctab.red.active,.ctab.red:hover{background:var(--red);border-color:var(--red);}
+.tab-panel{display:none;}
+.tab-panel.active{display:block;animation:fadeUp .3s ease;}
+/* home courses tabs — scoped separately to avoid conflict */
+.home-tab-panel{display:none;}
+.home-tab-panel.active{display:block;animation:fadeUp .3s ease;}
+.courses-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.course-card{background:#fff;border:1.5px solid var(--border);border-radius:14px;overflow:hidden;cursor:pointer;transition:all .2s;display:flex;flex-direction:column;}
+.course-card:hover{border-color:var(--blue-mid);box-shadow:0 8px 28px rgba(0,48,135,.1);transform:translateY(-3px);}
+.course-cover{height:165px;position:relative;overflow:hidden;background:var(--blue-light);}
+.course-cover img{width:100%;height:100%;object-fit:cover;transition:transform .3s;}
+.course-card:hover .course-cover img{transform:scale(1.05);}
+.course-badge{position:absolute;top:10px;left:10px;color:#fff;font-size:10px;font-weight:700;letter-spacing:1px;padding:3px 10px;border-radius:100px;}
+.badge-work{background:var(--blue);}
+.badge-people{background:var(--blue-mid);}
+.badge-thinking{background:var(--red);}
+.course-body{padding:18px;flex:1;display:flex;flex-direction:column;gap:6px;}
+.course-cat{font-size:11px;font-weight:700;letter-spacing:2px;color:var(--red);text-transform:uppercase;}
+.course-name{font-size:15px;font-weight:700;color:var(--blue);line-height:1.35;}
+.course-trainer-row{display:flex;align-items:center;gap:8px;margin-top:4px;}
+.trainer-av{width:30px;height:30px;border-radius:50%;overflow:hidden;background:var(--blue-light);flex-shrink:0;border:2px solid var(--border);}
+.trainer-av img{width:100%;height:100%;object-fit:cover;}
+.trainer-nm{font-size:12px;color:var(--gray-dark);font-weight:600;}
+.course-desc{font-size:12px;color:var(--gray);line-height:1.6;}
+.course-footer{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:10px;border-top:1px solid var(--border);}
+.course-dur{font-size:11px;color:var(--gray);}
+.course-link{font-size:12px;color:var(--red);font-weight:700;}
 
 /* ═══════════════════════════════════════════
    COURSE CARDS (shared)
@@ -543,6 +605,9 @@ footer{background:var(--blue);color:#fff;padding:56px 48px 0;}
 
   <!-- HERO -->
   <section class="hero">
+    <div class="hero-bg">
+      <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=1600&q=80" alt="hero background">
+    </div>
     <div class="hero-inner">
       <div>
         <div class="hero-badge"><span class="hero-badge-dot"></span>BETTER TOGETHER</div>
@@ -588,29 +653,115 @@ footer{background:var(--blue);color:#fff;padding:56px 48px 0;}
     </div>
   </section>
 
-  <!-- POPULAR COURSES -->
+   <!-- หลักสูตรของเรา — 3 tabs + 6 course cards per tab -->
   <section class="section">
     <div class="inner">
       <div class="sec-header">
-        <span class="sec-label">Popular</span>
-        <h2 class="sec-title">หลักสูตร<em>ยอดนิยม</em></h2>
-        <p class="sec-sub">หลักสูตรที่องค์กรชั้นนำเลือกใช้มากที่สุด</p>
+        <span class="sec-label">Course Catalog</span>
+        <h2 class="sec-title">หลักสูตร<em>ของเรา</em></h2>
+        <p class="sec-sub">ครอบคลุมทุกมิติการพัฒนาบุคลากร เลือกได้ตามความต้องการขององค์กร</p>
       </div>
-      <div class="popular-grid">
-        <div class="popular-card" onclick="openCourse('Service Dialogue &amp; Complaint Handling','WORK','https://images.unsplash.com/photo-1556761175-4b46a572b786?w=700&q=80','อาจารย์จอมพล','Senior Trainer','https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=80')">
-          <div class="pop-img"><img src="https://images.unsplash.com/photo-1556761175-4b46a572b786?w=600&q=80" alt="" loading="lazy"><span class="pop-badge">🔥 ยอดนิยม</span></div>
-          <div class="pop-body"><div class="pop-name">Service Dialogue &amp; Complaint Handling</div><div class="pop-meta"><span>🎯 Work</span><span>👨‍💼 อาจารย์จอมพล</span></div></div>
-        </div>
-        <div class="popular-card" onclick="openCourse('ภาวะผู้นำ (Leadership)','PEOPLE','https://images.unsplash.com/photo-1551836022-deb4988cc6c0?w=700&q=80','อาจารย์จอมพล','Senior Trainer','https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=80')">
-          <div class="pop-img"><img src="https://images.unsplash.com/photo-1551836022-deb4988cc6c0?w=600&q=80" alt="" loading="lazy"><span class="pop-badge">⭐ แนะนำ</span></div>
-          <div class="pop-body"><div class="pop-name">ภาวะผู้นำ (Leadership)</div><div class="pop-meta"><span>👥 People</span><span>👨‍💼 อาจารย์จอมพล</span></div></div>
-        </div>
-        <div class="popular-card" onclick="openCourse('ทัศนคติ &amp; Mindset','THINKING','https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=700&q=80','อาจารย์จอมพล','Senior Trainer','https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=80')">
-          <div class="pop-img"><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&q=80" alt="" loading="lazy"><span class="pop-badge">💡 Trending</span></div>
-          <div class="pop-body"><div class="pop-name">ทัศนคติ &amp; Mindset</div><div class="pop-meta"><span>💡 Thinking</span><span>👨‍💼 อาจารย์จอมพล</span></div></div>
-        </div>
+ 
+      <!-- TABS -->
+      <div class="courses-tabs">
+        <button class="ctab active" onclick="switchHomeTab('hw',this)">🎯 เก่งงาน (Work)</button>
+        <button class="ctab" onclick="switchHomeTab('hp',this)">👥 เก่งคน (People)</button>
+        <button class="ctab red" onclick="switchHomeTab('ht',this)">💡 เก่งคิด (Thinking)</button>
       </div>
-      <div class="more-center"><button class="btn btn-outline" onclick="goTo('courses')">ดูหลักสูตรทั้งหมด →</button></div>
+ 
+      <!-- WORK -->
+      <div class="home-tab-panel active" id="hw">
+        <div class="courses-grid">
+          <div class="course-card" onclick="openCourse('Service Dialogue &amp; Complaint Handling','WORK','https://images.unsplash.com/photo-1556761175-4b46a572b786?w=700&q=80','อาจารย์จอมพล','Senior Trainer','https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=80')">
+            <div class="course-cover"><img src="https://images.unsplash.com/photo-1556761175-4b46a572b786?w=700&q=80" alt="" loading="lazy"><span class="course-badge badge-work">WORK</span></div>
+            <div class="course-body"><div class="course-cat">เก่งงาน</div><div class="course-name">Service Dialogue &amp; Complaint Handling</div><div class="course-trainer-row"><div class="trainer-av"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=80" alt=""></div><div class="trainer-nm">อาจารย์จอมพล</div></div><div class="course-desc">เทคนิคการสื่อสารในงานบริการ การรับมือข้อร้องเรียนอย่างมืออาชีพ</div><div class="course-footer"><span class="course-dur">⏱ 1–2 วัน</span><span class="course-link">ดูรายละเอียด →</span></div></div>
+          </div>
+          <div class="course-card" onclick="openCourse('การบริหารเวลาและการจัดลำดับความสำคัญ','WORK','https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=700&q=80','ดร.จอมพล','Senior Consultant','https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=80')">
+            <div class="course-cover"><img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=700&q=80" alt="" loading="lazy"><span class="course-badge badge-work">WORK</span></div>
+            <div class="course-body"><div class="course-cat">เก่งงาน</div><div class="course-name">การบริหารเวลาและการจัดลำดับความสำคัญ</div><div class="course-trainer-row"><div class="trainer-av"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=80" alt=""></div><div class="trainer-nm">ดร.จอมพล</div></div><div class="course-desc">เพิ่มประสิทธิภาพการทำงาน บริหารเวลาให้คุ้มค่าสูงสุด</div><div class="course-footer"><span class="course-dur">⏱ 1 วัน</span><span class="course-link">ดูรายละเอียด →</span></div></div>
+          </div>
+          <div class="course-card" onclick="openCourse('เทคนิคการนำเสนองานอย่างมืออาชีพ','WORK','https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=700&q=80','วิทยากร','Trainer','https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=300&q=80')">
+            <div class="course-cover"><img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=700&q=80" alt="" loading="lazy"><span class="course-badge badge-work">WORK</span></div>
+            <div class="course-body"><div class="course-cat">เก่งงาน</div><div class="course-name">เทคนิคการนำเสนองานอย่างมืออาชีพ</div><div class="course-trainer-row"><div class="trainer-av"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=300&q=80" alt=""></div><div class="trainer-nm">วิทยากร</div></div><div class="course-desc">สร้างความน่าสนใจในการพรีเซนต์งาน ดึงดูดความสนใจผู้ฟัง</div><div class="course-footer"><span class="course-dur">⏱ 1 วัน</span><span class="course-link">ดูรายละเอียด →</span></div></div>
+          </div>
+          <div class="course-card" onclick="openCourse('Problem Solving &amp; Decision Making','WORK','https://images.unsplash.com/photo-1552664730-d307ca884978?w=700&q=80','วิทยากร','Trainer','https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300&q=80')">
+            <div class="course-cover"><img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=700&q=80" alt="" loading="lazy"><span class="course-badge badge-work">WORK</span></div>
+            <div class="course-body"><div class="course-cat">เก่งงาน</div><div class="course-name">Problem Solving &amp; Decision Making</div><div class="course-trainer-row"><div class="trainer-av"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300&q=80" alt=""></div><div class="trainer-nm">วิทยากร</div></div><div class="course-desc">กระบวนการแก้ปัญหาและตัดสินใจอย่างเป็นระบบ</div><div class="course-footer"><span class="course-dur">⏱ 2 วัน</span><span class="course-link">ดูรายละเอียด →</span></div></div>
+          </div>
+          <div class="course-card" onclick="openCourse('Productivity &amp; High Performance','WORK','https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=700&q=80','วิทยากร','Trainer','https://images.unsplash.com/photo-1580489944761-15a19d654956?w=300&q=80')">
+            <div class="course-cover"><img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=700&q=80" alt="" loading="lazy"><span class="course-badge badge-work">WORK</span></div>
+            <div class="course-body"><div class="course-cat">เก่งงาน</div><div class="course-name">Productivity &amp; High Performance</div><div class="course-trainer-row"><div class="trainer-av"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=300&q=80" alt=""></div><div class="trainer-nm">วิทยากร</div></div><div class="course-desc">สร้างวัฒนธรรมการทำงาน High Performance ให้ทุกระดับ</div><div class="course-footer"><span class="course-dur">⏱ 1 วัน</span><span class="course-link">ดูรายละเอียด →</span></div></div>
+          </div>
+          <div class="course-card" onclick="openCourse('การวางแผนเชิงกลยุทธ์และตั้งเป้าหมาย','WORK','https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=700&q=80','ดร.จอมพล','Senior Consultant','https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=80')">
+            <div class="course-cover"><img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=700&q=80" alt="" loading="lazy"><span class="course-badge badge-work">WORK</span></div>
+            <div class="course-body"><div class="course-cat">เก่งงาน</div><div class="course-name">การวางแผนเชิงกลยุทธ์และตั้งเป้าหมาย</div><div class="course-trainer-row"><div class="trainer-av"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=80" alt=""></div><div class="trainer-nm">ดร.จอมพล</div></div><div class="course-desc">เครื่องมือวางแผนระยะยาว ตั้งเป้าหมาย OKR / KPI ที่วัดผลได้จริง</div><div class="course-footer"><span class="course-dur">⏱ 2 วัน</span><span class="course-link">ดูรายละเอียด →</span></div></div>
+          </div>
+        </div>
+        <div class="more-center"><button class="btn btn-outline" onclick="goTo('courses')">ดูหลักสูตรทั้งหมด →</button></div>
+      </div>
+ 
+      <!-- PEOPLE -->
+      <div class="home-tab-panel" id="hp">
+        <div class="courses-grid">
+          <div class="course-card" onclick="openCourse('ภาวะผู้นำ (Leadership)','PEOPLE','https://images.unsplash.com/photo-1551836022-deb4988cc6c0?w=700&q=80','อาจารย์จอมพล','Senior Trainer','https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=80')">
+            <div class="course-cover"><img src="https://images.unsplash.com/photo-1551836022-deb4988cc6c0?w=700&q=80" alt="" loading="lazy"><span class="course-badge badge-people">PEOPLE</span></div>
+            <div class="course-body"><div class="course-cat">เก่งคน</div><div class="course-name">ภาวะผู้นำ (Leadership)</div><div class="course-trainer-row"><div class="trainer-av"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=80" alt=""></div><div class="trainer-nm">อาจารย์จอมพล</div></div><div class="course-desc">พัฒนาทักษะการนำทีม สร้างแรงบันดาลใจ สื่อสารอย่างมีประสิทธิภาพ</div><div class="course-footer"><span class="course-dur">⏱ 2 วัน</span><span class="course-link">ดูรายละเอียด →</span></div></div>
+          </div>
+          <div class="course-card" onclick="openCourse('การสื่อสาร (Communication)','PEOPLE','https://images.unsplash.com/photo-1573497620053-ea5300f94f21?w=700&q=80','ดร.จอมพล','Senior Consultant','https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=80')">
+            <div class="course-cover"><img src="https://images.unsplash.com/photo-1573497620053-ea5300f94f21?w=700&q=80" alt="" loading="lazy"><span class="course-badge badge-people">PEOPLE</span></div>
+            <div class="course-body"><div class="course-cat">เก่งคน</div><div class="course-name">การสื่อสาร (Communication)</div><div class="course-trainer-row"><div class="trainer-av"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=80" alt=""></div><div class="trainer-nm">ดร.จอมพล</div></div><div class="course-desc">ทักษะการสื่อสารในทุกสถานการณ์ ทั้งภายในและภายนอกองค์กร</div><div class="course-footer"><span class="course-dur">⏱ 1 วัน</span><span class="course-link">ดูรายละเอียด →</span></div></div>
+          </div>
+          <div class="course-card" onclick="openCourse('Coaching &amp; Mentoring','PEOPLE','https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=700&q=80','วิทยากร','Trainer','https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300&q=80')">
+            <div class="course-cover"><img src="https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=700&q=80" alt="" loading="lazy"><span class="course-badge badge-people">PEOPLE</span></div>
+            <div class="course-body"><div class="course-cat">เก่งคน</div><div class="course-name">Coaching &amp; Mentoring</div><div class="course-trainer-row"><div class="trainer-av"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300&q=80" alt=""></div><div class="trainer-nm">วิทยากร</div></div><div class="course-desc">เทคนิคการโค้ชและพัฒนาศักยภาพผู้อื่นอย่างเป็นระบบ</div><div class="course-footer"><span class="course-dur">⏱ 2 วัน</span><span class="course-link">ดูรายละเอียด →</span></div></div>
+          </div>
+          <div class="course-card" onclick="openCourse('Team Building &amp; Collaboration','PEOPLE','https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=700&q=80','วิทยากร','Trainer','https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=300&q=80')">
+            <div class="course-cover"><img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=700&q=80" alt="" loading="lazy"><span class="course-badge badge-people">PEOPLE</span></div>
+            <div class="course-body"><div class="course-cat">เก่งคน</div><div class="course-name">Team Building &amp; Collaboration</div><div class="course-trainer-row"><div class="trainer-av"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=300&q=80" alt=""></div><div class="trainer-nm">วิทยากร</div></div><div class="course-desc">สร้างความสัมพันธ์และความร่วมมือในทีมอย่างมีประสิทธิภาพ</div><div class="course-footer"><span class="course-dur">⏱ 1–2 วัน</span><span class="course-link">ดูรายละเอียด →</span></div></div>
+          </div>
+          <div class="course-card" onclick="openCourse('Emotional Intelligence (EQ)','PEOPLE','https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=700&q=80','วิทยากร','Trainer','https://images.unsplash.com/photo-1580489944761-15a19d654956?w=300&q=80')">
+            <div class="course-cover"><img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=700&q=80" alt="" loading="lazy"><span class="course-badge badge-people">PEOPLE</span></div>
+            <div class="course-body"><div class="course-cat">เก่งคน</div><div class="course-name">Emotional Intelligence (EQ)</div><div class="course-trainer-row"><div class="trainer-av"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=300&q=80" alt=""></div><div class="trainer-nm">วิทยากร</div></div><div class="course-desc">พัฒนาความฉลาดทางอารมณ์เพื่อสร้างความสัมพันธ์ที่ดีกว่า</div><div class="course-footer"><span class="course-dur">⏱ 1 วัน</span><span class="course-link">ดูรายละเอียด →</span></div></div>
+          </div>
+          <div class="course-card" onclick="openCourse('การบริหารความขัดแย้ง','PEOPLE','https://images.unsplash.com/photo-1560439514-4e9645039924?w=700&q=80','วิทยากร','Trainer','https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300&q=80')">
+            <div class="course-cover"><img src="https://images.unsplash.com/photo-1560439514-4e9645039924?w=700&q=80" alt="" loading="lazy"><span class="course-badge badge-people">PEOPLE</span></div>
+            <div class="course-body"><div class="course-cat">เก่งคน</div><div class="course-name">การบริหารความขัดแย้ง</div><div class="course-trainer-row"><div class="trainer-av"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300&q=80" alt=""></div><div class="trainer-nm">วิทยากร</div></div><div class="course-desc">จัดการปัญหาและความขัดแย้งในองค์กรอย่างสร้างสรรค์</div><div class="course-footer"><span class="course-dur">⏱ 1 วัน</span><span class="course-link">ดูรายละเอียด →</span></div></div>
+          </div>
+        </div>
+        <div class="more-center"><button class="btn btn-outline" onclick="goTo('courses')">ดูหลักสูตรทั้งหมด →</button></div>
+      </div>
+ 
+      <!-- THINKING -->
+      <div class="home-tab-panel" id="ht">
+        <div class="courses-grid">
+          <div class="course-card" onclick="openCourse('ทัศนคติ &amp; Mindset','THINKING','https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=700&q=80','อาจารย์จอมพล','Senior Trainer','https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=80')">
+            <div class="course-cover"><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=700&q=80" alt="" loading="lazy"><span class="course-badge badge-thinking">THINKING</span></div>
+            <div class="course-body"><div class="course-cat">เก่งคิด</div><div class="course-name">ทัศนคติ &amp; Mindset</div><div class="course-trainer-row"><div class="trainer-av"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=80" alt=""></div><div class="trainer-nm">อาจารย์จอมพล</div></div><div class="course-desc">ปลูกฝัง Growth Mindset และทัศนคติเชิงบวกเพื่อความสำเร็จ</div><div class="course-footer"><span class="course-dur">⏱ 1 วัน</span><span class="course-link">ดูรายละเอียด →</span></div></div>
+          </div>
+          <div class="course-card" onclick="openCourse('Critical Thinking','THINKING','https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=700&q=80','ดร.จอมพล','Senior Consultant','https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=80')">
+            <div class="course-cover"><img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=700&q=80" alt="" loading="lazy"><span class="course-badge badge-thinking">THINKING</span></div>
+            <div class="course-body"><div class="course-cat">เก่งคิด</div><div class="course-name">Critical Thinking</div><div class="course-trainer-row"><div class="trainer-av"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=80" alt=""></div><div class="trainer-nm">ดร.จอมพล</div></div><div class="course-desc">ฝึกการคิดเชิงวิพากษ์และการตัดสินใจอย่างมีเหตุผลและเป็นระบบ</div><div class="course-footer"><span class="course-dur">⏱ 2 วัน</span><span class="course-link">ดูรายละเอียด →</span></div></div>
+          </div>
+          <div class="course-card" onclick="openCourse('Creative Thinking','THINKING','https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?w=700&q=80','วิทยากร','Trainer','https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=300&q=80')">
+            <div class="course-cover"><img src="https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?w=700&q=80" alt="" loading="lazy"><span class="course-badge badge-thinking">THINKING</span></div>
+            <div class="course-body"><div class="course-cat">เก่งคิด</div><div class="course-name">Creative Thinking</div><div class="course-trainer-row"><div class="trainer-av"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=300&q=80" alt=""></div><div class="trainer-nm">วิทยากร</div></div><div class="course-desc">ปลดล็อคความคิดสร้างสรรค์เพื่อสร้างนวัตกรรมและโซลูชันใหม่ๆ</div><div class="course-footer"><span class="course-dur">⏱ 1 วัน</span><span class="course-link">ดูรายละเอียด →</span></div></div>
+          </div>
+          <div class="course-card" onclick="openCourse('Design Thinking','THINKING','https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=700&q=80','วิทยากร','Trainer','https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300&q=80')">
+            <div class="course-cover"><img src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=700&q=80" alt="" loading="lazy"><span class="course-badge badge-thinking">THINKING</span></div>
+            <div class="course-body"><div class="course-cat">เก่งคิด</div><div class="course-name">Design Thinking</div><div class="course-trainer-row"><div class="trainer-av"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300&q=80" alt=""></div><div class="trainer-nm">วิทยากร</div></div><div class="course-desc">กระบวนการคิดเชิงออกแบบเพื่อแก้ปัญหาองค์กรอย่างยั่งยืน</div><div class="course-footer"><span class="course-dur">⏱ 2 วัน</span><span class="course-link">ดูรายละเอียด →</span></div></div>
+          </div>
+          <div class="course-card" onclick="openCourse('Strategic Thinking','THINKING','https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=700&q=80','ดร.จอมพล','Senior Consultant','https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=80')">
+            <div class="course-cover"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=700&q=80" alt="" loading="lazy"><span class="course-badge badge-thinking">THINKING</span></div>
+            <div class="course-body"><div class="course-cat">เก่งคิด</div><div class="course-name">Strategic Thinking</div><div class="course-trainer-row"><div class="trainer-av"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=80" alt=""></div><div class="trainer-nm">ดร.จอมพล</div></div><div class="course-desc">วิเคราะห์และวางแผนเชิงกลยุทธ์ระยะยาวขององค์กร</div><div class="course-footer"><span class="course-dur">⏱ 2 วัน</span><span class="course-link">ดูรายละเอียด →</span></div></div>
+          </div>
+          <div class="course-card" onclick="openCourse('Systems Thinking','THINKING','https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=700&q=80','วิทยากร','Trainer','https://images.unsplash.com/photo-1580489944761-15a19d654956?w=300&q=80')">
+            <div class="course-cover"><img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=700&q=80" alt="" loading="lazy"><span class="course-badge badge-thinking">THINKING</span></div>
+            <div class="course-body"><div class="course-cat">เก่งคิด</div><div class="course-name">Systems Thinking</div><div class="course-trainer-row"><div class="trainer-av"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=300&q=80" alt=""></div><div class="trainer-nm">วิทยากร</div></div><div class="course-desc">มองภาพรวมและความสัมพันธ์ของระบบอย่างเป็นองค์รวม</div><div class="course-footer"><span class="course-dur">⏱ 1 วัน</span><span class="course-link">ดูรายละเอียด →</span></div></div>
+          </div>
+        </div>
+        <div class="more-center"><button class="btn btn-outline" onclick="goTo('courses')">ดูหลักสูตรทั้งหมด →</button></div>
+      </div>
+ 
     </div>
   </section>
 
